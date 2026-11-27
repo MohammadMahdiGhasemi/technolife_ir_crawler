@@ -10,6 +10,7 @@ from product_crawler import (
     normalized_category_key,
     upsert_product,
     select_product_ids_for_page,
+    category_product_ids_reserved,
     normalize_category,
 )
 from extract_categories import validate_category_discovery, is_filter_path
@@ -24,6 +25,7 @@ from technolife_crawler import (
     build_review_headers,
     parse_review_api_result,
     unwrap_graphql_review_result,
+    rating_source_conflicts,
 )
 
 
@@ -64,6 +66,29 @@ class ProductCrawlerHelperTests(unittest.TestCase):
         self.assertIn("%D9%85%DB%8C%D9%86%DB%8C", headers["Referer"])
         self.assertNotIn("product-512869", headers["Referer"])
 
+    def test_rating_metadata_conflicts_are_reported_without_overriding_primary_values(self) -> None:
+        conflicts = rating_source_conflicts(
+            {"score_count": 0, "score_avg": 0},
+            {"reviewCount": 1, "ratingValue": 5},
+        )
+        self.assertEqual(len(conflicts), 2)
+        self.assertTrue(any("تعداد امتیازها" in item for item in conflicts))
+        self.assertTrue(any("میانگین امتیاز" in item for item in conflicts))
+        self.assertTrue(all("Next.js" in item and "JSON-LD" in item for item in conflicts))
+
+    def test_rating_metadata_conflict_checker_ignores_matching_or_missing_values(self) -> None:
+        self.assertEqual(
+            rating_source_conflicts(
+                {"score_count": "1", "score_avg": 5},
+                {"reviewCount": 1, "ratingValue": "5.0"},
+            ),
+            [],
+        )
+        self.assertEqual(
+            rating_source_conflicts({"score_count": None}, {"reviewCount": 1}),
+            [],
+        )
+
     def test_review_report_separates_embedded_samples_from_full_api(self) -> None:
         from product_crawler import build_review_report
 
@@ -92,6 +117,18 @@ class ProductCrawlerHelperTests(unittest.TestCase):
         self.assertEqual(report["full_reviews_api"]["products_attempted_this_run"], 4)
         self.assertEqual(report["full_reviews_api"]["products_succeeded_this_run"], 3)
         self.assertEqual(report["full_reviews_api"]["products_failed_this_run"], 1)
+
+    def test_category_quota_counts_pending_product_requests_before_pagination(self) -> None:
+        category_url = "https://www.technolife.com/category/tools"
+        confirmed = {category_url: {"1", "2"}}
+        pending = {
+            "3": {category_url},
+            "4": {category_url},
+            "5": {category_url},
+        }
+        reserved = category_product_ids_reserved(category_url, confirmed, pending)
+        self.assertEqual(reserved, {"1", "2", "3", "4", "5"})
+        self.assertEqual(len(reserved), 5)
 
     def test_debug_product_is_included_even_when_beyond_normal_page_limit(self) -> None:
         links = {str(i): f"https://www.technolife.com/product-{i}/" for i in range(1, 8)}

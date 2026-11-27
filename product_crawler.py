@@ -351,6 +351,26 @@ def select_product_ids_for_page(
     return selected
 
 
+def category_product_ids_reserved(
+    category_url: str,
+    confirmed_product_ids: dict[str, set[str]],
+    pending_product_categories: dict[str, set[str]],
+) -> set[str]:
+    """Return confirmed plus discovered/scheduled product IDs for one category.
+
+    Category pages can be processed before queued product-detail requests finish.
+    Counting only confirmed relations therefore allows pagination to overshoot
+    -- include the IDs already reserved from category pages as well.
+    """
+    reserved = set(confirmed_product_ids.get(category_url, set()))
+    reserved.update(
+        product_id
+        for product_id, category_urls in pending_product_categories.items()
+        if category_url in category_urls
+    )
+    return reserved
+
+
 def product_id_from_url(url: str) -> str | None:
     match = PRODUCT_URL_PATTERN.search(urlparse(url).path)
     return match.group(1) if match else None
@@ -828,8 +848,11 @@ async def main() -> None:
         if args.debug_product_id and str(args.debug_product_id) in product_links:
             debug_product_target_seen = True
 
-        remaining = args.limit - len(category_product_ids[category_url])
-        page_limit = args.max_products_per_page or remaining
+        reserved_product_ids = category_product_ids_reserved(
+            category_url, category_product_ids, product_category_map
+        )
+        remaining = args.limit - len(reserved_product_ids)
+        page_limit = args.max_products_per_page or max(0, remaining)
         selected_product_ids = select_product_ids_for_page(
             product_links,
             remaining,
@@ -869,7 +892,10 @@ async def main() -> None:
 
         # Follow only the immediate next page for this category. The live site
         # uses ?page=N; enqueueing every visible page number skips or fans out.
-        should_continue = len(category_product_ids[category_url]) < args.limit
+        reserved_product_ids = category_product_ids_reserved(
+            category_url, category_product_ids, product_category_map
+        )
+        should_continue = len(reserved_product_ids) < args.limit
         if args.debug_product_id and not debug_product_target_seen:
             should_continue = True
         if should_continue:
@@ -941,6 +967,16 @@ async def main() -> None:
                 "unique_products_associated": count,
                 "target_limit": args.limit,
                 "target_reached": count >= args.limit,
+                "debug_product_included": bool(
+                    args.debug_product_id
+                    and str(args.debug_product_id) in category_product_ids[url]
+                ),
+                "debug_product_extra_to_limit": bool(
+                    args.debug_product_id
+                    and str(args.debug_product_id) in category_product_ids[url]
+                    and count > args.limit
+                    and count - 1 <= args.limit
+                ),
                 "category_pages_processed": category_page_counts[url],
             }
         )
@@ -948,6 +984,10 @@ async def main() -> None:
     report = {
         "selected_category_count": len(selected),
         "target_products_per_category": args.limit,
+        "debug_product_id": str(args.debug_product_id) if args.debug_product_id else None,
+        "debug_target_overrides_category_limit": bool(
+            args.debug_product_html and args.debug_product_id
+        ),
         "unique_products_total": len(products),
         "product_category_relation_count": sum(len(v) for v in relations.values()),
         # Backward-compatible alias: this flag controls full GraphQL review

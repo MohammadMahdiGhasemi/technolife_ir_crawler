@@ -526,6 +526,32 @@ def clean_meta_text(value: str | None) -> str | None:
     return value or None
 
 
+def rating_source_conflicts(
+    product_info: dict[str, Any], aggregate_rating: dict[str, Any]
+) -> list[str]:
+    """Report disagreements between the primary Next.js rating and JSON-LD."""
+    conflicts: list[str] = []
+    for field, jsonld_field, label in (
+        ("score_count", "reviewCount", "تعداد امتیازها"),
+        ("score_avg", "ratingValue", "میانگین امتیاز"),
+    ):
+        primary_value = product_info.get(field)
+        jsonld_value = aggregate_rating.get(jsonld_field)
+        if primary_value is None or jsonld_value is None:
+            continue
+        try:
+            equal = float(primary_value) == float(jsonld_value)
+        except (TypeError, ValueError):
+            equal = str(primary_value).strip() == str(jsonld_value).strip()
+        if not equal:
+            conflicts.append(
+                f"{label} بین Next.js و JSON-LD ناسازگار است "
+                f"(Next.js={primary_value!r}، JSON-LD={jsonld_value!r})؛ "
+                "مقدار Next.js به‌عنوان منبع اصلی حفظ شد."
+            )
+    return conflicts
+
+
 def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     """استخراج مشخصات، قیمت، فروشندگان، توضیحات، تصاویر و نظرات."""
     product_ld = load_json_ld_product(soup)
@@ -759,6 +785,9 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     data_quality_notes: list[str] = [
         "واحد نمایش قیمت (ریال/تومان) باید مستقلاً تأیید شود؛ مقدار خام بدون تبدیل نگهداری شده است."
     ]
+    data_quality_notes.extend(
+        rating_source_conflicts(product_info, aggregate_rating)
+    )
 
     if title and "XM5" in title.upper() and meta_description:
         if "XM6" in meta_description.upper():
