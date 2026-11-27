@@ -1,0 +1,1205 @@
+{
+  "count": 120,
+  "facets": [
+    {
+      "name": "ابزار برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools",
+      "parent_url": "https://www.technolife.com/category/tools",
+      "depth": 2,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "محصولات توکار",
+      "url": "https://www.technolife.com/category/home-app/type-built-in",
+      "parent_url": "https://www.technolife.com/category/home-app",
+      "depth": 2,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اره برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اره زنجیری",
+      "url": "https://www.technolife.com/category/tools/power-tools/chain-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اسپیکر سیمی",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-wired",
+      "parent_url": "https://www.technolife.com/category/multimedia/speaker",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اسپیکر ضد آب",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-waterproof",
+      "parent_url": "https://www.technolife.com/category/multimedia/speaker",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اسپیکر میکروفون دار",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-karaoke",
+      "parent_url": "https://www.technolife.com/category/multimedia/speaker",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اسپیکر چمدانی",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-trolley",
+      "parent_url": "https://www.technolife.com/category/multimedia/speaker",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اسپیکر کوچک",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-small",
+      "parent_url": "https://www.technolife.com/category/multimedia/speaker",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اینورتر برق",
+      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-inverter",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "بتن کن و چکش تخریب",
+      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "بلوور (دمنده)",
+      "url": "https://www.technolife.com/category/tools/power-tools/blower",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تبلت اندرویدی",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-os-android",
+      "parent_url": "https://www.technolife.com/category/tablet-equipment/tablet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تبلت دانش آموزی",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-student",
+      "parent_url": "https://www.technolife.com/category/tablet-equipment/tablet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تبلت طراحی",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-design",
+      "parent_url": "https://www.technolife.com/category/tablet-equipment/tablet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تبلت قلم دار",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-stylus",
+      "parent_url": "https://www.technolife.com/category/tablet-equipment/tablet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تبلت ویندوزی",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-os-windows",
+      "parent_url": "https://www.technolife.com/category/tablet-equipment/tablet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تستر ولتاژ",
+      "url": "https://www.technolife.com/category/tools/precise-measurement-tool/voltage-tester",
+      "parent_url": "https://www.technolife.com/category/tools/precise-measurement-tool",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تفنگ چسب حرارتی",
+      "url": "https://www.technolife.com/category/tools/power-tools/hot-glue-gun",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تلویزیون led",
+      "url": "https://www.technolife.com/category/multimedia/television/type-led",
+      "parent_url": "https://www.technolife.com/category/multimedia/television",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تلویزیون oled",
+      "url": "https://www.technolife.com/category/multimedia/television/type-oled",
+      "parent_url": "https://www.technolife.com/category/multimedia/television",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تلویزیون qled",
+      "url": "https://www.technolife.com/category/multimedia/television/type-qled",
+      "parent_url": "https://www.technolife.com/category/multimedia/television",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "تلویزیون گیمینگ",
+      "url": "https://www.technolife.com/category/multimedia/television/type-gaming",
+      "parent_url": "https://www.technolife.com/category/multimedia/television",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دریل",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دستگاه سنباده زن",
+      "url": "https://www.technolife.com/category/tools/power-tools/sander",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دستگاه فرز",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دستگاه هویه",
+      "url": "https://www.technolife.com/category/tools/power-tools/soldering-iron",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دستگاه پولیش",
+      "url": "https://www.technolife.com/category/tools/power-tools/polisher",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دستگاه چسب",
+      "url": "https://www.technolife.com/category/tools/power-tools/glue-machine",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دستگاه کارواش",
+      "url": "https://www.technolife.com/category/tools/power-tools/carwash",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دوشاخه و مادگی",
+      "url": "https://www.technolife.com/category/electrical-goods/multi-outlet/power-plug",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/multi-outlet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "زیورآلات طلا زنانه",
+      "url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel/gender-women",
+      "parent_url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "زیورآلات طلا مردانه",
+      "url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel/gender-men",
+      "parent_url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "ساعت صفحه مستطیلی",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-rectangle-display",
+      "parent_url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "ساعت طرح اپل واچ",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-looks-like-apple-watch",
+      "parent_url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "ساعت هوشمند ایرپاد دار",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-with-airpod",
+      "parent_url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "ساعت هوشمند با قابلیت مکالمه",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-calling",
+      "parent_url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "ساعت هوشمند جی پی اس دار",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-gps",
+      "parent_url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "ساعت هوشمند سیم کارت خور",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-sim-card",
+      "parent_url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "ساعت هوشمند ضد آب",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-water-proof",
+      "parent_url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "ساعت هوشمند گرد",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-round-display",
+      "parent_url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "سشوار صنعتی",
+      "url": "https://www.technolife.com/category/tools/power-tools/heat-gun",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "سیم سیار",
+      "url": "https://www.technolife.com/category/electrical-goods/multi-outlet/power-strip",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/multi-outlet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "شمش طلا 24 عیار",
+      "url": "https://www.technolife.com/category/gold-silver-jewel/gold-bar/type-24-karat",
+      "parent_url": "https://www.technolife.com/category/gold-silver-jewel/gold-bar",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لوازم دستگاه هویه",
+      "url": "https://www.technolife.com/category/tools/power-tools/soldering-iron-equipment",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لوازم دستگاه کارواش",
+      "url": "https://www.technolife.com/category/tools/power-tools/car-wash-accessories",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لوازم یدکی ابزار برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/powertools-parts",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لپ تاپ ips",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-ips",
+      "parent_url": "https://www.technolife.com/category/laptop-equipment/laptop",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لپ تاپ oled",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-oled",
+      "parent_url": "https://www.technolife.com/category/laptop-equipment/laptop",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لپ تاپ دانشجویی",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-for-student",
+      "parent_url": "https://www.technolife.com/category/laptop-equipment/laptop",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لپ تاپ صنعتی",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-industrial",
+      "parent_url": "https://www.technolife.com/category/laptop-equipment/laptop",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لپ تاپ لمسی",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-touchable",
+      "parent_url": "https://www.technolife.com/category/laptop-equipment/laptop",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لپ تاپ گیمینگ",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-gaming",
+      "parent_url": "https://www.technolife.com/category/laptop-equipment/laptop",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "مانیتور ارزان",
+      "url": "https://www.technolife.com/category/pc-equipment/monitor/type-economy",
+      "parent_url": "https://www.technolife.com/category/pc-equipment/monitor",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "مانیتور خمیده",
+      "url": "https://www.technolife.com/category/pc-equipment/monitor/type-curve-screen",
+      "parent_url": "https://www.technolife.com/category/pc-equipment/monitor",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "مانیتور گیمینگ",
+      "url": "https://www.technolife.com/category/pc-equipment/monitor/type-gaming",
+      "parent_url": "https://www.technolife.com/category/pc-equipment/monitor",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "منگنه کوب برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-stapler",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "میخکوب برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-nailer",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هدفون بی سیم",
+      "url": "https://www.technolife.com/category/audio-devices/headphones/type-wireless",
+      "parent_url": "https://www.technolife.com/category/audio-devices/headphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هدفون سیمی",
+      "url": "https://www.technolife.com/category/audio-devices/headphones/type-wired",
+      "parent_url": "https://www.technolife.com/category/audio-devices/headphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هدفون گیمینگ",
+      "url": "https://www.technolife.com/category/audio-devices/headphones/type-gaming",
+      "parent_url": "https://www.technolife.com/category/audio-devices/headphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "همزن برقی صنعتی",
+      "url": "https://www.technolife.com/category/tools/power-tools/industrial-mixer",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری القایی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-inductive",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری بیس دار",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-bass",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری تایپ سی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-c",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری ضد آب",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-waterproof",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری فانتزی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-fantasy",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری مخصوص مکالمه",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-for-calls",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری نویز کنسلینگ",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-noise-cancelling",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری ورزشی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-sport",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "هندزفری گردنی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-neckband",
+      "parent_url": "https://www.technolife.com/category/audio-devices/earphones",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "پاور استیشن",
+      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-station",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "پاور کامپیوتر",
+      "url": "https://www.technolife.com/category/pc-equipment/pc-part/power-supply",
+      "parent_url": "https://www.technolife.com/category/pc-equipment/pc-part",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "پاورژنراتور",
+      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-generator",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "پریز برق",
+      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "پمپ سیالات",
+      "url": "https://www.technolife.com/category/tools/power-tools/fluid-pump",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "پیچ گوشتی برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-screwdriver",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "کلید برق",
+      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-switch",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی 4g",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-4g",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی با باتری قوی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-long-battery",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی با شارژر",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-with-charger",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی براساس حافظه داخلی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-storage",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی تاشو",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-flip",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی دانش آموزی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-student",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی دکمه ای",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-feature-phone",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی شارژ سریع",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-fast-charging",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی ضد آب",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-waterproof",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی عکاسی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-photography",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی میان رده",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-midrange",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی های گیمینگ",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-gaming",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "گوشی‌های 5G",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-5g",
+      "parent_url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اره افقی بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/reciprocating-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اره عمود بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/jigsaw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اره فارسی بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/miter-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اره میزی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/table-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اره پروفیل بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/profile-cutter",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "اره گرد بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/circular-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "بتن کن",
+      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool/rotary-hammer",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دریل بادی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/pneumatic-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دریل برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/electric-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دریل ستونی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/bench-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دریل شارژی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/cordless-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "دریل چکشی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/hammer-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "صفحه فرز و پولیش",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/polishing-disc",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "فرز آهنگری",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/metal-angle-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "فرز انگشتی",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/die-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "فرز برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/electric-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "فرز سنگبری",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/stone-angle-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "فرز مینیاتوری",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/miniature-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "فرز همه کاره",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/universal-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لاغری و کاهش وزن",
+      "url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic/weight-loss-sup",
+      "parent_url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "لوازم جانبی فرز",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/grinder-accessories",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "مینی فرز",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/mini-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "پاوربانک",
+      "url": "https://www.technolife.com/category/mobile/phone-accessories/power/power-bank",
+      "parent_url": "https://www.technolife.com/category/mobile/phone-accessories/power",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "پریز هوشمند",
+      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket/smart-plug",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "چاقی و افزایش وزن",
+      "url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic/weight-gain-sup",
+      "parent_url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "چکش تخریب",
+      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool/demolition-hammer",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "کابل برق",
+      "url": "https://www.technolife.com/category/pc-equipment/accessory/cable-connector/power-cable",
+      "parent_url": "https://www.technolife.com/category/pc-equipment/accessory/cable-connector",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "کمربند بدنسازی",
+      "url": "https://www.technolife.com/category/sports-travel/sportswear/sports-accessories/weight-belts",
+      "parent_url": "https://www.technolife.com/category/sports-travel/sportswear/sports-accessories",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    },
+    {
+      "name": "کابل تایپ سی",
+      "url": "https://www.technolife.com/category/mobile/phone-accessories/cable-converter/cables/type-c",
+      "parent_url": "https://www.technolife.com/category/mobile/phone-accessories/cable-converter/cables",
+      "depth": 5,
+      "name_source": "anchor",
+      "record_type": "facet",
+      "classification_reason": "facet_url_segment_requires_semantic_review",
+      "manual_review_required": true
+    }
+  ]
+}

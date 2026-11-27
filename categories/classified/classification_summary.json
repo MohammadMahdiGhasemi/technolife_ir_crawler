@@ -1,0 +1,18 @@
+{
+  "source_count": 1867,
+  "counts_by_type": {
+    "category": 1747,
+    "facet": 120
+  },
+  "manual_review_count": 120,
+  "manual_override_count": 0,
+  "outputs": [
+    "categories_classification.json",
+    "real_categories.json",
+    "facets.json",
+    "brands.json",
+    "unknown.json",
+    "manual_review.csv"
+  ],
+  "important_note": "type-/gender- paths are initially classified as facets and flagged for review. Promote genuine taxonomy categories through categories/category_overrides.json."
+}
