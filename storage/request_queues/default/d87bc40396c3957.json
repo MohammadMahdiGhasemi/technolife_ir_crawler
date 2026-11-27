@@ -1,0 +1,17 @@
+{
+  "unique_key": "https://www.technolife.com/category/mobile/mobile-phone/brand-xiaomi/series-redmi-note-17",
+  "url": "https://www.technolife.com/category/mobile/mobile-phone/brand-xiaomi/series-redmi-note-17",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": null,
+  "handled_at": null
+}

@@ -1,0 +1,17 @@
+{
+  "unique_key": "https://www.technolife.com/category/electrical-goods/multi-outlet/electrical-transformer",
+  "url": "https://www.technolife.com/category/electrical-goods/multi-outlet/electrical-transformer",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": null,
+  "handled_at": null
+}

@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/health-beauty/hair-dryer/brand-sapor",
+  "url": "https://www.technolife.com/category/health-beauty/hair-dryer/brand-sapor",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 5,
+      "crawlDepth": 2
+    }
+  },
+  "retry_count": 1,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/health-beauty/hair-dryer/brand-sapor",
+  "handled_at": null
+}

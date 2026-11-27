@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/home-app/home-kitchen/kitchenware",
+  "url": "https://www.technolife.com/category/home-app/home-kitchen/kitchenware",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 1
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/home-app/home-kitchen/kitchenware",
+  "handled_at": "2026-11-27 13:27:43.469085+00:00"
+}

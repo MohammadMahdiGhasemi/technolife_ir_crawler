@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/health-beauty/electrical-personal-care/hair-styling-tools",
+  "url": "https://www.technolife.com/category/health-beauty/electrical-personal-care/hair-styling-tools",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 2
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/health-beauty/electrical-personal-care/hair-styling-tools",
+  "handled_at": "2026-11-27 13:29:02.670859+00:00"
+}

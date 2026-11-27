@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/networking",
+  "url": "https://www.technolife.com/category/networking",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 2
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/networking",
+  "handled_at": "2026-11-27 13:28:19.245695+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/home-app/electric-heater/brand-elentra",
+  "url": "https://www.technolife.com/category/home-app/electric-heater/brand-elentra",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 2
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/home-app/electric-heater/brand-elentra",
+  "handled_at": "2026-11-27 13:28:40.545891+00:00"
+}
