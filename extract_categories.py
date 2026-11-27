@@ -17,7 +17,7 @@ import re
 from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urlunparse
-
+from crawlee import ConcurrencySettings
 from crawlee.crawlers import BeautifulSoupCrawler, BeautifulSoupCrawlingContext
 
 BASE_URL = "https://www.technolife.com/"
@@ -76,11 +76,19 @@ async def main() -> None:
     # URL -> metadata. نگهداری در حافظه برای حذف تکرار و ساخت درخت.
     discovered: dict[str, dict[str, str | None]] = {}
 
+    concurrency_settings = ConcurrencySettings(
+    min_concurrency=1,
+    max_concurrency=MAX_CONCURRENCY,
+    desired_concurrency=1,
+)
+
     crawler = BeautifulSoupCrawler(
         max_requests_per_crawl=MAX_REQUESTS,
         max_request_retries=2,
-        request_handler_timeout=timedelta(seconds=REQUEST_TIMEOUT_SECONDS),
-        max_concurrency=MAX_CONCURRENCY,
+        request_handler_timeout=timedelta(
+            seconds=REQUEST_TIMEOUT_SECONDS
+        ),
+        concurrency_settings=concurrency_settings,
     )
 
     @crawler.router.default_handler
