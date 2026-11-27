@@ -1,29 +1,29 @@
 {
   "statsId": 0,
-  "requestsFinished": 1102,
+  "requestsFinished": 1868,
   "requestsFailed": 0,
   "requestsRetries": 0,
   "requestsFailedPerMinute": 0.0,
   "requestsFinishedPerMinute": 0.0,
-  "requestMinDurationMillis": 174.0,
-  "requestMaxDurationMillis": 11192.0,
+  "requestMinDurationMillis": 123.0,
+  "requestMaxDurationMillis": 8231.0,
   "requestTotalFailedDurationMillis": 0.0,
-  "requestTotalFinishedDurationMillis": 584352.0,
-  "crawlerStartedAt": "2026-11-27T13:42:54.599997Z",
-  "crawlerLastStartTimestamp": "2026-11-27T13:42:54.599997Z",
-  "crawlerFinishedAt": "2026-11-27T13:46:23.021804Z",
+  "requestTotalFinishedDurationMillis": 728458.0,
+  "crawlerStartedAt": "2026-11-27T13:59:57.276970Z",
+  "crawlerLastStartTimestamp": "2026-11-27T13:59:57.276970Z",
+  "crawlerFinishedAt": "2026-11-27T14:04:11.392144Z",
   "errors": {},
   "retryErrors": {},
   "requestsWithStatusCode": {
-    "200": 1102
+    "200": 1868
   },
-  "statsPersistedAt": "2026-11-27T13:46:23.021940Z",
+  "statsPersistedAt": "2026-11-27T14:04:11.392236Z",
   "requestRetryHistogram": [
-    1102
+    1868
   ],
-  "crawlerRuntimeMillis": "PT3M28.421807S",
-  "requestTotalDurationMillis": 584352.0,
+  "crawlerRuntimeMillis": "PT4M14.115174S",
+  "requestTotalDurationMillis": 728458.0,
   "requestAvgFailedDurationMillis": null,
-  "requestAvgFinishedDurationMillis": 530.0,
-  "requestsTotal": 1102
+  "requestAvgFinishedDurationMillis": 390.0,
+  "requestsTotal": 1868
 }

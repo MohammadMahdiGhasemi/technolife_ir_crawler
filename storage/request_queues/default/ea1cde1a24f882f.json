@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/car-motor/car-utilities/car-accessories",
+  "url": "https://www.technolife.com/category/car-motor/car-utilities/car-accessories",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/car-motor/car-utilities/car-accessories",
+  "handled_at": "2026-11-27 14:01:56.819693+00:00"
+}

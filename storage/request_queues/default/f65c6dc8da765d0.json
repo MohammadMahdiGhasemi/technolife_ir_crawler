@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/electrical-goods/emergency-power/power-generator",
+  "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-generator",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-generator",
+  "handled_at": "2026-11-27 14:01:38.104299+00:00"
+}

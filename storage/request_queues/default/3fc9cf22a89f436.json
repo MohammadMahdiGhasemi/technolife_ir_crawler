@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/car-motor/car-utilities/car-audio-system/car-monitor-equipment/car-monitor",
+  "url": "https://www.technolife.com/category/car-motor/car-utilities/car-audio-system/car-monitor-equipment/car-monitor",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 5
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/car-motor/car-utilities/car-audio-system/car-monitor-equipment/car-monitor",
+  "handled_at": "2026-11-27 14:03:56.360248+00:00"
+}

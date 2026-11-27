@@ -1,21 +1,474 @@
 {
-  "pages_processed": 1102,
-  "categories_discovered": 1101,
-  "filter_links_excluded": 21942,
-  "non_direct_child_links_excluded": 17481,
+  "pages_processed": 1868,
+  "categories_discovered": 1867,
+  "root_categories_discovered": 20,
+  "root_category_urls": [
+    "https://www.technolife.com/category/tools",
+    "https://www.technolife.com/category/tablet-equipment",
+    "https://www.technolife.com/category/gaming",
+    "https://www.technolife.com/category/car-motor",
+    "https://www.technolife.com/category/health-beauty",
+    "https://www.technolife.com/category/simcard",
+    "https://www.technolife.com/category/networking",
+    "https://www.technolife.com/category/multimedia",
+    "https://www.technolife.com/category/gold-silver-jewel",
+    "https://www.technolife.com/category/art-culture",
+    "https://www.technolife.com/category/home-app",
+    "https://www.technolife.com/category/laptop-equipment",
+    "https://www.technolife.com/category/audio-devices",
+    "https://www.technolife.com/category/sports-travel",
+    "https://www.technolife.com/category/gift-card",
+    "https://www.technolife.com/category/stock-products",
+    "https://www.technolife.com/category/electrical-goods",
+    "https://www.technolife.com/category/pc-equipment",
+    "https://www.technolife.com/category/wearable-gadget",
+    "https://www.technolife.com/category/mobile"
+  ],
+  "filter_links_excluded": 30721,
+  "non_direct_child_links_excluded": 29200,
   "depth_distribution": {
-    "1": 7,
-    "2": 59,
-    "3": 339,
-    "4": 436,
-    "5": 155,
-    "6": 88,
+    "1": 20,
+    "2": 117,
+    "3": 634,
+    "4": 741,
+    "5": 248,
+    "6": 90,
     "7": 17
   },
+  "suspicious_names": [],
+  "type_or_gender_paths_for_manual_review": [
+    {
+      "name": "محصولات توکار",
+      "url": "https://www.technolife.com/category/home-app/type-built-in",
+      "segments": [
+        "type-built-in"
+      ]
+    },
+    {
+      "name": "اسپیکر سیمی",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-wired",
+      "segments": [
+        "type-wired"
+      ]
+    },
+    {
+      "name": "اسپیکر ضد آب",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-waterproof",
+      "segments": [
+        "type-waterproof"
+      ]
+    },
+    {
+      "name": "اسپیکر میکروفون دار",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-karaoke",
+      "segments": [
+        "type-karaoke"
+      ]
+    },
+    {
+      "name": "اسپیکر چمدانی",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-trolley",
+      "segments": [
+        "type-trolley"
+      ]
+    },
+    {
+      "name": "اسپیکر کوچک",
+      "url": "https://www.technolife.com/category/multimedia/speaker/type-small",
+      "segments": [
+        "type-small"
+      ]
+    },
+    {
+      "name": "تبلت اندرویدی",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-os-android",
+      "segments": [
+        "type-os-android"
+      ]
+    },
+    {
+      "name": "تبلت دانش آموزی",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-student",
+      "segments": [
+        "type-student"
+      ]
+    },
+    {
+      "name": "تبلت طراحی",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-design",
+      "segments": [
+        "type-design"
+      ]
+    },
+    {
+      "name": "تبلت قلم دار",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-stylus",
+      "segments": [
+        "type-stylus"
+      ]
+    },
+    {
+      "name": "تبلت ویندوزی",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet/type-os-windows",
+      "segments": [
+        "type-os-windows"
+      ]
+    },
+    {
+      "name": "تلویزیون led",
+      "url": "https://www.technolife.com/category/multimedia/television/type-led",
+      "segments": [
+        "type-led"
+      ]
+    },
+    {
+      "name": "تلویزیون oled",
+      "url": "https://www.technolife.com/category/multimedia/television/type-oled",
+      "segments": [
+        "type-oled"
+      ]
+    },
+    {
+      "name": "تلویزیون qled",
+      "url": "https://www.technolife.com/category/multimedia/television/type-qled",
+      "segments": [
+        "type-qled"
+      ]
+    },
+    {
+      "name": "تلویزیون گیمینگ",
+      "url": "https://www.technolife.com/category/multimedia/television/type-gaming",
+      "segments": [
+        "type-gaming"
+      ]
+    },
+    {
+      "name": "زیورآلات طلا زنانه",
+      "url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel/gender-women",
+      "segments": [
+        "gender-women"
+      ]
+    },
+    {
+      "name": "زیورآلات طلا مردانه",
+      "url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel/gender-men",
+      "segments": [
+        "gender-men"
+      ]
+    },
+    {
+      "name": "ساعت صفحه مستطیلی",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-rectangle-display",
+      "segments": [
+        "type-rectangle-display"
+      ]
+    },
+    {
+      "name": "ساعت طرح اپل واچ",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-looks-like-apple-watch",
+      "segments": [
+        "type-looks-like-apple-watch"
+      ]
+    },
+    {
+      "name": "ساعت هوشمند ایرپاد دار",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-with-airpod",
+      "segments": [
+        "type-with-airpod"
+      ]
+    },
+    {
+      "name": "ساعت هوشمند با قابلیت مکالمه",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-calling",
+      "segments": [
+        "type-calling"
+      ]
+    },
+    {
+      "name": "ساعت هوشمند جی پی اس دار",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-gps",
+      "segments": [
+        "type-gps"
+      ]
+    },
+    {
+      "name": "ساعت هوشمند سیم کارت خور",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-sim-card",
+      "segments": [
+        "type-sim-card"
+      ]
+    },
+    {
+      "name": "ساعت هوشمند ضد آب",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-water-proof",
+      "segments": [
+        "type-water-proof"
+      ]
+    },
+    {
+      "name": "ساعت هوشمند گرد",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch/type-round-display",
+      "segments": [
+        "type-round-display"
+      ]
+    },
+    {
+      "name": "شمش طلا 24 عیار",
+      "url": "https://www.technolife.com/category/gold-silver-jewel/gold-bar/type-24-karat",
+      "segments": [
+        "type-24-karat"
+      ]
+    },
+    {
+      "name": "لپ تاپ ips",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-ips",
+      "segments": [
+        "type-ips"
+      ]
+    },
+    {
+      "name": "لپ تاپ oled",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-oled",
+      "segments": [
+        "type-oled"
+      ]
+    },
+    {
+      "name": "لپ تاپ دانشجویی",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-for-student",
+      "segments": [
+        "type-for-student"
+      ]
+    },
+    {
+      "name": "لپ تاپ صنعتی",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-industrial",
+      "segments": [
+        "type-industrial"
+      ]
+    },
+    {
+      "name": "لپ تاپ لمسی",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-touchable",
+      "segments": [
+        "type-touchable"
+      ]
+    },
+    {
+      "name": "لپ تاپ گیمینگ",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop/type-gaming",
+      "segments": [
+        "type-gaming"
+      ]
+    },
+    {
+      "name": "مانیتور ارزان",
+      "url": "https://www.technolife.com/category/pc-equipment/monitor/type-economy",
+      "segments": [
+        "type-economy"
+      ]
+    },
+    {
+      "name": "مانیتور خمیده",
+      "url": "https://www.technolife.com/category/pc-equipment/monitor/type-curve-screen",
+      "segments": [
+        "type-curve-screen"
+      ]
+    },
+    {
+      "name": "مانیتور گیمینگ",
+      "url": "https://www.technolife.com/category/pc-equipment/monitor/type-gaming",
+      "segments": [
+        "type-gaming"
+      ]
+    },
+    {
+      "name": "هدفون بی سیم",
+      "url": "https://www.technolife.com/category/audio-devices/headphones/type-wireless",
+      "segments": [
+        "type-wireless"
+      ]
+    },
+    {
+      "name": "هدفون سیمی",
+      "url": "https://www.technolife.com/category/audio-devices/headphones/type-wired",
+      "segments": [
+        "type-wired"
+      ]
+    },
+    {
+      "name": "هدفون گیمینگ",
+      "url": "https://www.technolife.com/category/audio-devices/headphones/type-gaming",
+      "segments": [
+        "type-gaming"
+      ]
+    },
+    {
+      "name": "هندزفری القایی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-inductive",
+      "segments": [
+        "type-inductive"
+      ]
+    },
+    {
+      "name": "هندزفری بیس دار",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-bass",
+      "segments": [
+        "type-bass"
+      ]
+    },
+    {
+      "name": "هندزفری تایپ سی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-c",
+      "segments": [
+        "type-c"
+      ]
+    },
+    {
+      "name": "هندزفری ضد آب",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-waterproof",
+      "segments": [
+        "type-waterproof"
+      ]
+    },
+    {
+      "name": "هندزفری فانتزی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-fantasy",
+      "segments": [
+        "type-fantasy"
+      ]
+    },
+    {
+      "name": "هندزفری مخصوص مکالمه",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-for-calls",
+      "segments": [
+        "type-for-calls"
+      ]
+    },
+    {
+      "name": "هندزفری نویز کنسلینگ",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-noise-cancelling",
+      "segments": [
+        "type-noise-cancelling"
+      ]
+    },
+    {
+      "name": "هندزفری ورزشی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-sport",
+      "segments": [
+        "type-sport"
+      ]
+    },
+    {
+      "name": "هندزفری گردنی",
+      "url": "https://www.technolife.com/category/audio-devices/earphones/type-neckband",
+      "segments": [
+        "type-neckband"
+      ]
+    },
+    {
+      "name": "گوشی 4g",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-4g",
+      "segments": [
+        "type-4g"
+      ]
+    },
+    {
+      "name": "گوشی با باتری قوی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-long-battery",
+      "segments": [
+        "type-long-battery"
+      ]
+    },
+    {
+      "name": "گوشی با شارژر",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-with-charger",
+      "segments": [
+        "type-with-charger"
+      ]
+    },
+    {
+      "name": "گوشی براساس حافظه داخلی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-storage",
+      "segments": [
+        "type-storage"
+      ]
+    },
+    {
+      "name": "گوشی تاشو",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-flip",
+      "segments": [
+        "type-flip"
+      ]
+    },
+    {
+      "name": "گوشی دانش آموزی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-student",
+      "segments": [
+        "type-student"
+      ]
+    },
+    {
+      "name": "گوشی دکمه ای",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-feature-phone",
+      "segments": [
+        "type-feature-phone"
+      ]
+    },
+    {
+      "name": "گوشی شارژ سریع",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-fast-charging",
+      "segments": [
+        "type-fast-charging"
+      ]
+    },
+    {
+      "name": "گوشی ضد آب",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-waterproof",
+      "segments": [
+        "type-waterproof"
+      ]
+    },
+    {
+      "name": "گوشی عکاسی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-photography",
+      "segments": [
+        "type-photography"
+      ]
+    },
+    {
+      "name": "گوشی میان رده",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-midrange",
+      "segments": [
+        "type-midrange"
+      ]
+    },
+    {
+      "name": "گوشی های گیمینگ",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-gaming",
+      "segments": [
+        "type-gaming"
+      ]
+    },
+    {
+      "name": "گوشی‌های 5G",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/type-5g",
+      "segments": [
+        "type-5g"
+      ]
+    },
+    {
+      "name": "کابل تایپ سی",
+      "url": "https://www.technolife.com/category/mobile/phone-accessories/cable-converter/cables/type-c",
+      "segments": [
+        "type-c"
+      ]
+    }
+  ],
   "notes": [
-    "This is a conservative discovery pass, not proof of a complete site taxonomy.",
-    "Review categories with unusual names or missing parent links.",
-    "The type- URL segment is not excluded globally because it may represent a real category.",
-    "If the crawl reaches max_requests, increase MAX_REQUESTS only after reviewing this report."
+    "Previously observed root URLs are used as crawl seeds and are re-requested.",
+    "type- and gender- segments are retained and listed for manual review, not deleted automatically.",
+    "A conservative crawl is not proof of a complete site taxonomy.",
+    "If MAX_REQUESTS is reached, inspect the report before increasing it."
   ]
 }

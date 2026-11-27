@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/laptop-equipment/laptop/series-gpu-3060",
+  "url": "https://www.technolife.com/category/laptop-equipment/laptop/series-gpu-3060",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/laptop-equipment/laptop/series-gpu-3060",
+  "handled_at": "2026-11-27 14:00:46.041466+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/sports-travel/outdoor/camping/sleeping-gear/neck-pillow",
+  "url": "https://www.technolife.com/category/sports-travel/outdoor/camping/sleeping-gear/neck-pillow",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 5
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/sports-travel/outdoor/camping/sleeping-gear/neck-pillow",
+  "handled_at": "2026-11-27 14:03:49.913922+00:00"
+}

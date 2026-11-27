@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/mobile/phone-accessories/adapters/audio-adapter",
+  "url": "https://www.technolife.com/category/mobile/phone-accessories/adapters/audio-adapter",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 4
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/mobile/phone-accessories/adapters/audio-adapter",
+  "handled_at": "2026-11-27 14:02:00.852473+00:00"
+}

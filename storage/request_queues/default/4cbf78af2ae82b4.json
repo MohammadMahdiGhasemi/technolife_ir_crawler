@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/car-motor/car-utilities/car-consumables/car-brake-pads",
+  "url": "https://www.technolife.com/category/car-motor/car-utilities/car-consumables/car-brake-pads",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 4
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/car-motor/car-utilities/car-consumables/car-brake-pads",
+  "handled_at": "2026-11-27 14:03:28.144360+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/mobile/phone-accessories/power/chargers",
+  "url": "https://www.technolife.com/category/mobile/phone-accessories/power/chargers",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 4
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/mobile/phone-accessories/power/chargers",
+  "handled_at": "2026-11-27 14:01:59.278135+00:00"
+}
