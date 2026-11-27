@@ -375,14 +375,14 @@ def infer_model_from_title(title: str | None) -> str | None:
     if not title:
         return None
     for pattern in (
-        r"مدل\\s+([A-Za-z0-9][A-Za-z0-9._/-]*)",
-        r"کد\\s+([A-Za-z0-9][A-Za-z0-9._/-]*)",
+        r"مدل\s+([A-Za-z0-9][A-Za-z0-9._/-]*)",
+        r"کد\s+([A-Za-z0-9][A-Za-z0-9._/-]*)",
     ):
         match = re.search(pattern, title, flags=re.IGNORECASE)
         if match:
             return match.group(1).strip(" .،,؛")
     matches = re.findall(
-        r"\\b(?=[A-Za-z0-9._/-]*[A-Za-z])(?=[A-Za-z0-9._/-]*\\d)[A-Za-z0-9][A-Za-z0-9._/-]*\\b",
+        r"\b(?=[A-Za-z0-9._/-]*[A-Za-z])(?=[A-Za-z0-9._/-]*\d)[A-Za-z0-9][A-Za-z0-9._/-]*\b",
         title,
     )
     return matches[-1] if matches else None
@@ -393,7 +393,7 @@ def clean_meta_text(value: str | None) -> str | None:
     if not value:
         return None
     value = value.replace(";", " ")
-    value = re.sub(r"\\s+", " ", value).strip(" ،؛|-/")
+    value = re.sub(r"\s+", " ", value).strip(" ،؛|-/")
     return value or None
 
 
@@ -508,23 +508,39 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
                 }
             )
 
-    # متن معرفی محصول ممکن است بسته به قالب صفحه در یکی از این کانتینرها باشد.
-    description_selectors = (
-        "div.review_content",
-        "[class*='review_content']",
-        "[class*='product-description']",
-        "[class*='productDescription']",
-        "[itemprop='description']",
-        "div[class*='description']",
-    )
+    # متن معرفی محصول ممکن است در داده ساختاریافته یا کانتینرهای مختلف HTML باشد.
+    description_candidates = [
+        product_info.get("description"),
+        product_info.get("product_description"),
+        product_info.get("review_content"),
+        product_ld.get("description"),
+    ]
     description = None
-    for selector in description_selectors:
-        description_tag = soup.select_one(selector)
-        if description_tag:
-            candidate = description_tag.get_text("\\n", strip=True)
-            candidate = re.sub(r"\\n{3,}", "\\n\\n", candidate).strip()
+    for candidate in description_candidates:
+        if isinstance(candidate, str):
+            candidate = clean_html_text(candidate)
             if len(candidate) >= 80:
                 description = candidate
+                break
+
+    if not description:
+        description_selectors = (
+            "[itemprop='description']",
+            "[class*='review_content']",
+            "[class*='product-description']",
+            "[class*='productDescription']",
+            "[id*='description']",
+            "div[class*='description']",
+            "section[class*='description']",
+        )
+        for selector in description_selectors:
+            for description_tag in soup.select(selector):
+                candidate = description_tag.get_text("\\n", strip=True)
+                candidate = re.sub(r"\\n{3,}", "\\n\\n", candidate).strip()
+                if len(candidate) >= 80:
+                    description = candidate
+                    break
+            if description:
                 break
 
     # ساخت آدرس کامل تصاویر.

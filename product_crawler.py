@@ -190,6 +190,35 @@ def save_state(
     )
 
 
+def add_breadcrumb_relations(
+    product_id: str,
+    product: dict[str, Any],
+    category_by_url: dict[str, dict[str, Any]],
+    relations: dict[str, set[str]],
+    category_product_ids: dict[str, set[str]],
+) -> None:
+    """Register all known category ancestors/descendants listed in product breadcrumbs."""
+    for breadcrumb in product.get("breadcrumbs", []) or []:
+        breadcrumb_url = breadcrumb.get("url") if isinstance(breadcrumb, dict) else None
+        if not breadcrumb_url:
+            continue
+        normalized = urljoin("https://www.technolife.com/", breadcrumb_url)
+        normalized_path = urlparse(normalized)._replace(query="", fragment="").geturl().rstrip("/")
+        matched_url = next(
+            (
+                known_url
+                for known_url in category_by_url
+                if urlparse(known_url)._replace(query="", fragment="").geturl().rstrip("/")
+                == normalized_path
+            ),
+            None,
+        )
+        if matched_url:
+            relations[product_id].add(matched_url)
+            if matched_url in category_product_ids:
+                category_product_ids[matched_url].add(product_id)
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser(
         description="استخراج محصولات تکنولایف از دسته‌بندی‌های تأییدشده"
@@ -290,6 +319,15 @@ async def main() -> None:
             if current_product_id in products:
                 for category_url in product_category_map.get(current_product_id, set()):
                     relations[current_product_id].add(category_url)
+                    if category_url in category_product_ids:
+                        category_product_ids[category_url].add(current_product_id)
+                add_breadcrumb_relations(
+                    current_product_id,
+                    products[current_product_id],
+                    category_by_url,
+                    relations,
+                    category_product_ids,
+                )
                 save_state(products, relations)
                 return
 
@@ -305,27 +343,18 @@ async def main() -> None:
 
                 products[product_id] = product
 
-                # Keep the discovery category and also link the product to every
-                # known category in its breadcrumb trail (many-to-many relation).
-                discovered_categories = set(product_category_map.get(product_id, set()))
-                for breadcrumb in product.get("breadcrumbs", []) or []:
-                    breadcrumb_url = breadcrumb.get("url")
-                    if breadcrumb_url:
-                        normalized = urljoin("https://www.technolife.com/", breadcrumb_url)
-                        matched = next(
-                            (
-                                known_url for known_url in category_by_url
-                                if known_url.rstrip("/") == normalized.rstrip("/")
-                            ),
-                            None,
-                        )
-                        if matched:
-                            discovered_categories.add(matched)
-
-                for category_url in discovered_categories:
+                # Preserve discovery category and all known breadcrumb categories.
+                for category_url in product_category_map.get(product_id, set()):
                     relations[product_id].add(category_url)
                     if category_url in category_product_ids:
                         category_product_ids[category_url].add(product_id)
+                add_breadcrumb_relations(
+                    product_id,
+                    product,
+                    category_by_url,
+                    relations,
+                    category_product_ids,
+                )
 
                 save_state(products, relations)
                 context.log.info(
@@ -389,21 +418,13 @@ async def main() -> None:
             if pid in products:
                 relations[pid].add(category_url)
                 category_product_ids[category_url].add(pid)
-                for breadcrumb in products[pid].get("breadcrumbs", []) or []:
-                    breadcrumb_url = breadcrumb.get("url")
-                    if breadcrumb_url:
-                        normalized = urljoin("https://www.technolife.com/", breadcrumb_url)
-                        matched = next(
-                            (
-                                known_url for known_url in category_by_url
-                                if known_url.rstrip("/") == normalized.rstrip("/")
-                            ),
-                            None,
-                        )
-                        if matched:
-                            relations[pid].add(matched)
-                            if matched in category_product_ids:
-                                category_product_ids[matched].add(pid)
+                add_breadcrumb_relations(
+                    pid,
+                    products[pid],
+                    category_by_url,
+                    relations,
+                    category_product_ids,
+                )
                 continue
             if product_url not in product_urls_seen:
                 product_urls_seen.add(product_url)
@@ -494,8 +515,9 @@ async def main() -> None:
         "product_errors": product_errors,
         "failed_categories": failed_categories,
         "notes": [
-            "This first version discovers product links from category-page HTML anchors.",
-            "Pagination is followed only when a likely next-page link is identifiable.",
+            "Product links are discovered from category-page HTML anchors.",
+            "Known category ancestors and descendants from product breadcrumbs are stored as many-to-many relations.",
+            "Pagination is followed only when a likely next-page link is identifiable; validate on a category with more than one page.",
             "A category count may be below target if the page exposes fewer product links or the site's pagination markup differs.",
             "Run the default command first; validate product links and output before using --all-categories --limit 100.",
         ],
