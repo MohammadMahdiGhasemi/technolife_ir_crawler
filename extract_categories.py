@@ -80,9 +80,19 @@ FILTER_SEGMENT_PATTERNS = (
     re.compile(r"^sim-card-", re.IGNORECASE),
     re.compile(r"^operating-system-", re.IGNORECASE),
     re.compile(r"^connectivity-", re.IGNORECASE),
+    re.compile(r"^weight-", re.IGNORECASE),
+    re.compile(r"^material-", re.IGNORECASE),
+    re.compile(r"^voltage-", re.IGNORECASE),
+    re.compile(r"^power-", re.IGNORECASE),
+    re.compile(r"^feature-", re.IGNORECASE),
+    re.compile(r"^condition-", re.IGNORECASE),
+    re.compile(r"^warranty-", re.IGNORECASE),
+    re.compile(r"^seller-", re.IGNORECASE),
+    re.compile(r"^availability-", re.IGNORECASE),
 )
 FILTER_EXACT_SEGMENTS = {
     "sort", "sort-by", "popular", "newest", "cheapest", "most-expensive",
+    "discount", "in-stock",
 }
 PLACEHOLDER_NAMES = {"image", "نمایش همه", "مشاهده همه", "بیشتر", "ادامه"}
 
@@ -151,6 +161,15 @@ def page_heading(soup) -> str:
             if value and value.lower() not in {x.lower() for x in PLACEHOLDER_NAMES}:
                 return value
     return ""
+
+
+def validate_category_discovery(categories: list[dict[str, object]], pages_processed: int) -> None:
+    """Prevent an empty or homepage-only crawl from replacing a valid taxonomy."""
+    if pages_processed < 2 or pages_processed >= MAX_REQUESTS or not categories:
+        raise RuntimeError(
+            "Category discovery was incomplete (fewer than two pages processed, request cap reached, or no categories found); "
+            "existing category output files were left untouched."
+        )
 
 
 async def main() -> None:
@@ -237,6 +256,7 @@ async def main() -> None:
         discovered.values(),
         key=lambda item: (int(item["depth"]), str(item["name"]), str(item["url"])),
     )
+    validate_category_discovery(categories, pages_processed)
     suspicious_names = [
         {"name": item["name"], "url": item["url"], "depth": item["depth"]}
         for item in categories

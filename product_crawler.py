@@ -88,7 +88,13 @@ def merge_product_data(existing: dict[str, Any], extracted: dict[str, Any]) -> d
     for key, value in extracted.items():
         previous = merged.get(key)
         if isinstance(previous, dict) and isinstance(value, dict):
-            merged[key] = merge_product_data(previous, value)
+            merged_value = merge_product_data(previous, value)
+            if key == "price" and value.get("unit_status") not in (None, "verified_source_display_unit"):
+                # Do not retain a stale currency assertion from an older schema
+                # when the current extractor explicitly marks the unit unknown.
+                merged_value["currency"] = None
+                merged_value["currency_code"] = None
+            merged[key] = merged_value
         elif value not in (None, "", [], {}):
             merged[key] = value
         elif key not in merged:
@@ -101,7 +107,29 @@ def upsert_product(products: dict[str, dict[str, Any]], extracted: dict[str, Any
     if not product_id:
         raise ValueError("Product record has no product_id")
     previous = products.get(product_id)
-    products[product_id] = merge_product_data(previous, extracted) if previous else extracted
+    if not previous:
+        products[product_id] = extracted
+        return product_id
+
+    merged = merge_product_data(previous, extracted)
+    previous_review_state = previous.get("review_extraction") or {}
+    refreshed_review_state = extracted.get("review_extraction") or {}
+    if (
+        previous_review_state.get("is_complete") is True
+        and refreshed_review_state.get("is_complete") is not True
+    ):
+        # Embedded HTML samples or a failed/partial API refresh must never
+        # downgrade a previously verified complete review collection.
+        if isinstance(previous.get("reviews"), list):
+            merged["reviews"] = previous["reviews"]
+        merged["review_extraction"] = previous_review_state
+        previous_rating = previous.get("rating") or {}
+        merged_rating = merged.setdefault("rating", {})
+        for field in ("extracted_review_count", "star_distribution"):
+            if field in previous_rating:
+                merged_rating[field] = previous_rating[field]
+
+    products[product_id] = merged
     return product_id
 
 
@@ -156,6 +184,26 @@ def collect_pagination_debug(soup: Any, current_url: str, category_url: str) -> 
         "pagination_candidate_count": len(candidates),
         "pagination_candidates": candidates,
         "next_url_detected_by_current_helper": detected_next_url,
+    }
+
+
+def build_product_html_debug_record(
+    soup: Any,
+    product_url: str,
+    product_id: str,
+    response_status: int | None = None,
+    response_url: str | None = None,
+) -> dict[str, Any]:
+    """Build metadata for the raw HTML captured from a product detail page."""
+    title_tag = getattr(soup, "title", None)
+    return {
+        "product_id": str(product_id),
+        "product_url": product_url,
+        "response_url": response_url or product_url,
+        "response_status": response_status,
+        "page_title": title_tag.get_text(" ", strip=True) if title_tag else None,
+        "html_character_count": len(str(soup)),
+        "html_file": f"product_{product_id}_crawlee.html",
     }
 
 
@@ -247,14 +295,18 @@ def normalize_category(record: dict[str, Any]) -> dict[str, Any] | None:
 
     absolute = urljoin("https://www.technolife.com/", url.strip())
     parsed = urlparse(absolute)
-    if parsed.netloc not in {BASE_HOST, "technolife.com"}:
+    if parsed.scheme not in {"http", "https"}:
         return None
-    if "/category/" not in parsed.path:
+    if parsed.netloc.lower() not in {BASE_HOST, "technolife.com"}:
+        return None
+    clean_path = parsed.path.rstrip("/")
+    if not clean_path.lower().startswith("/category/"):
         return None
 
+    canonical_url = f"https://www.technolife.com{clean_path}"
     return {
         "name": record.get("name") or record.get("title") or "",
-        "url": absolute,
+        "url": canonical_url,
         "parent_url": record.get("parent_url"),
         "depth": record.get("depth"),
     }
@@ -280,6 +332,23 @@ def load_categories(path: Path) -> list[dict[str, Any]]:
     if not categories:
         raise ValueError("هیچ دسته معتبر دارای URL در فایل ورودی پیدا نشد.")
     return categories
+
+
+def select_product_ids_for_page(
+    product_links: dict[str, str],
+    remaining: int,
+    page_limit: int,
+    debug_product_id: str | None = None,
+) -> list[str]:
+    """Select normal page quota and include a requested debug target if present."""
+    selected = list(product_links)[: max(0, min(remaining, page_limit))]
+    if debug_product_id and debug_product_id in product_links and debug_product_id not in selected:
+        selected.append(debug_product_id)
+    elif debug_product_id is None and product_links and not selected:
+        # Debug mode without an explicit ID must still be able to inspect a page
+        # when the output database already satisfies the category quota.
+        selected.append(next(iter(product_links)))
+    return selected
 
 
 def product_id_from_url(url: str) -> str | None:
@@ -469,7 +538,19 @@ async def main() -> None:
         action="store_true",
         help="ذخیره HTML واقعی Crawlee و جزئیات لینک‌های صفحه‌بندی.",
     )
+    parser.add_argument(
+        "--debug-product-html",
+        action="store_true",
+        help="ذخیره HTML واقعی اولین صفحه محصول پردازش‌شده یا محصول مشخص‌شده.",
+    )
+    parser.add_argument(
+        "--debug-product-id",
+        help="شناسه محصول هدف برای ذخیره HTML؛ فقط همراه --debug-product-html.",
+    )
     args = parser.parse_args()
+
+    if args.debug_product_id and not args.debug_product_html:
+        raise ValueError("--debug-product-id فقط همراه --debug-product-html قابل استفاده است.")
 
     if args.limit < 1:
         raise ValueError("--limit باید حداقل ۱ باشد.")
@@ -508,6 +589,11 @@ async def main() -> None:
     debug_html_file = output_dir / "tools_category_crawlee.html"
     debug_json_file = output_dir / "pagination_debug.json"
     debug_html_saved = False
+    product_html_debug_file: Path | None = None
+    product_html_debug_json_file = output_dir / "product_html_debug.json"
+    debug_product_html_saved = False
+    debug_product_html_scheduled = False
+    debug_product_target_seen = not bool(args.debug_product_id)
     products = load_existing_products(products_file)
     relations = load_existing_relations(relations_file)
 
@@ -557,16 +643,68 @@ async def main() -> None:
 
     @crawler.router.default_handler
     async def handle_page(context: BeautifulSoupCrawlingContext) -> None:
-        nonlocal debug_html_saved
+        nonlocal debug_product_html_saved, debug_product_html_scheduled, product_html_debug_file
+        nonlocal debug_product_target_seen, debug_html_saved
         current_url = context.request.url
         current_product_id = product_id_from_url(current_url)
 
         if current_product_id:
-            if current_product_id in products:
-                existing_product = products[current_product_id]
-                await enrich_reviews_if_requested(
-                    existing_product, context.log, args.reviews, review_api_stats
+            if (
+                args.debug_product_html
+                and not debug_product_html_saved
+                and (
+                    not args.debug_product_id
+                    or str(args.debug_product_id) == str(current_product_id)
                 )
+            ):
+                product_html_debug_file = (
+                    output_dir / f"product_{current_product_id}_crawlee.html"
+                )
+                product_html_debug_file.write_text(str(context.soup), encoding="utf-8")
+                response = getattr(context, "response", None)
+                response_status = (
+                    getattr(response, "status_code", None)
+                    or getattr(response, "status", None)
+                )
+                response_url = (
+                    getattr(response, "url", None)
+                    or getattr(context.request, "url", None)
+                )
+                debug_record = build_product_html_debug_record(
+                    context.soup,
+                    current_url,
+                    current_product_id,
+                    response_status=response_status,
+                    response_url=str(response_url) if response_url is not None else None,
+                )
+                debug_record["html_file"] = str(product_html_debug_file)
+                write_json(product_html_debug_json_file, debug_record)
+                debug_product_html_saved = True
+                context.log.info(
+                    f"HTML صفحه محصول ذخیره شد: {product_html_debug_file.name}"
+                )
+
+            if current_product_id in products:
+                # Existing records must still be refreshed from the current page.
+                # Otherwise newly fixed extractors (e.g. product descriptions) never
+                # update records already present in products.json.
+                try:
+                    refreshed_product = extract_product(context.soup, current_url)
+                    if not refreshed_product.get("title"):
+                        raise ValueError("عنوان محصول از صفحه استخراج نشد.")
+                    upsert_product(products, refreshed_product)
+                    existing_product = products[current_product_id]
+                    await enrich_reviews_if_requested(
+                        existing_product, context.log, args.reviews, review_api_stats
+                    )
+                except Exception as exc:
+                    product_errors.append(
+                        {"url": current_url, "product_id": current_product_id, "error": str(exc)}
+                    )
+                    context.log.warning(
+                        f"به‌روزرسانی محصول موجود ناموفق بود؛ داده قبلی حفظ شد: {exc}"
+                    )
+
                 for category_url in product_category_map.get(current_product_id, set()):
                     relations[current_product_id].add(category_url)
                     if category_url in category_product_ids:
@@ -687,15 +825,29 @@ async def main() -> None:
             clean_url = absolute.split("#", 1)[0]
             product_links.setdefault(pid, clean_url)
 
+        if args.debug_product_id and str(args.debug_product_id) in product_links:
+            debug_product_target_seen = True
+
         remaining = args.limit - len(category_product_ids[category_url])
         page_limit = args.max_products_per_page or remaining
-        selected_product_ids = list(product_links)[: max(0, min(remaining, page_limit))]
+        selected_product_ids = select_product_ids_for_page(
+            product_links,
+            remaining,
+            page_limit,
+            str(args.debug_product_id) if args.debug_product_id else None,
+        ) if args.debug_product_html else list(product_links)[: max(0, min(remaining, page_limit))]
 
         requests_to_enqueue: list[str] = []
         for pid in selected_product_ids:
             product_url = product_links[pid]
             product_category_map[pid].add(category_url)
-            if pid in products:
+            force_debug_fetch = (
+                args.debug_product_html
+                and not debug_product_html_saved
+                and not debug_product_html_scheduled
+                and (not args.debug_product_id or str(args.debug_product_id) == str(pid))
+            )
+            if pid in products and not force_debug_fetch:
                 relations[pid].add(category_url)
                 category_product_ids[category_url].add(pid)
                 add_breadcrumb_relations(
@@ -709,13 +861,18 @@ async def main() -> None:
             if product_url not in product_urls_seen:
                 product_urls_seen.add(product_url)
                 requests_to_enqueue.append(product_url)
+                if force_debug_fetch:
+                    debug_product_html_scheduled = True
 
         if requests_to_enqueue:
             await context.enqueue_links(requests=requests_to_enqueue)
 
         # Follow only the immediate next page for this category. The live site
         # uses ?page=N; enqueueing every visible page number skips or fans out.
-        if remaining > len(selected_product_ids):
+        should_continue = len(category_product_ids[category_url]) < args.limit
+        if args.debug_product_id and not debug_product_target_seen:
+            should_continue = True
+        if should_continue:
             next_url = next_category_page_url(context.soup, current_url, category_url)
             if (
                 next_url
@@ -733,6 +890,16 @@ async def main() -> None:
         )
 
     await crawler.run([item["url"] for item in selected])
+
+    if args.debug_product_html and not debug_product_html_saved:
+        write_json(
+            product_html_debug_json_file,
+            {
+                "debug_status": "target_product_not_processed",
+                "requested_product_id": args.debug_product_id,
+                "note": "No matching product detail page reached the Crawlee handler.",
+            },
+        )
 
     if args.debug_pagination and not debug_json_file.exists():
         write_json(
@@ -848,6 +1015,10 @@ async def main() -> None:
         print(f"Pagination debug file: {debug_json_file}")
         if debug_html_file.exists():
             print(f"Crawlee HTML file: {debug_html_file}")
+    if args.debug_product_html:
+        print(f"Product HTML debug metadata: {product_html_debug_json_file}")
+        if product_html_debug_file and product_html_debug_file.exists():
+            print(f"Product HTML file: {product_html_debug_file}")
 
 
 if __name__ == "__main__":

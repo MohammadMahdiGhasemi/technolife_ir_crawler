@@ -31,7 +31,7 @@ except ImportError:
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlparse
 
 from crawlee.crawlers import BeautifulSoupCrawler, BeautifulSoupCrawlingContext
 
@@ -85,27 +85,156 @@ def clean_html_text(value: Any) -> str | None:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(line for line in lines if line)).strip() or None
 
 
+def dict_records(value: Any) -> list[dict[str, Any]]:
+    """Normalize an optional object/list field to valid dictionary records."""
+    if isinstance(value, dict):
+        return [value]
+    if isinstance(value, list):
+        return [item for item in value if isinstance(item, dict)]
+    return []
+
+
 def is_product_description(value: str | None) -> bool:
-    """Reject SEO instructions and review snippets mislabeled as descriptions."""
+    """Reject short copy, SEO purchase prompts, and navigation instructions."""
     if not value or len(value.strip()) < 80:
         return False
+
     text = re.sub(r"\s+", " ", value).strip()
-    if "لینک بالا بزنید" in text:
+    normalized = text.replace("ي", "ی").replace("ك", "ک")
+    normalized = normalized.replace("\u200c", " ")
+
+    if "لینک بالا بزنید" in normalized:
         return False
-    if "برای مشاهده" in text and "روی لینک" in text:
+    if "برای مشاهده" in normalized and "روی لینک" in normalized:
+        return False
+    if (
+        normalized.startswith("برای خرید")
+        and ("در سایت" in normalized or "مشاهده کنید" in normalized)
+        and ("قیمت روز" in normalized or "ارسال سریع" in normalized)
+    ):
+        return False
+    if (
+        normalized.startswith("قیمت و خرید")
+        and len(normalized) < 180
+        and ("ارسال سریع" in normalized or "ضمانت" in normalized)
+    ):
         return False
     return True
 
 
-async def fetch_all_product_reviews(product_code: str) -> dict[str, Any]:
+def extract_labelled_product_description(soup: Any) -> str | None:
+    """Extract the value belonging specifically to the 'سایر توضیحات' row."""
+    for row in soup.select("#product-info li"):
+        paragraphs = row.find_all("p")
+        if len(paragraphs) < 2:
+            continue
+
+        label = re.sub(r"[\s:：\u200c]+", "", paragraphs[0].get_text(" ", strip=True))
+        label = label.replace("ي", "ی").replace("ك", "ک")
+        if label != "سایرتوضیحات":
+            continue
+
+        candidate = clean_html_text(paragraphs[1].decode_contents())
+        if is_product_description(candidate):
+            return candidate
+    return None
+
+
+def build_review_headers(product_url: str | None = None) -> dict[str, str]:
+    """Build ASCII-safe headers using the actual product page as Referer."""
+    referer = quote(product_url or PRODUCT_URL, safe=":/?&=#%")
+    return {
+        "Accept": "application/json",
+        "Accept-Language": "fa-IR,fa;q=0.9,en;q=0.8",
+        "Referer": referer,
+        "Origin": TECHNOLIFE_BASE,
+    }
+
+
+def unwrap_graphql_review_result(body: Any) -> dict[str, Any]:
+    """Validate the GraphQL envelope and return its product-comments object."""
+    if not isinstance(body, dict):
+        raise RuntimeError("پاسخ GraphQL ساختار JSON object ندارد.")
+
+    errors = body.get("errors")
+    if errors:
+        first_error = errors[0] if isinstance(errors, list) and errors else errors
+        if isinstance(first_error, dict):
+            message = first_error.get("message") or str(first_error)
+        else:
+            message = str(first_error)
+        raise RuntimeError(f"GraphQL error: {message}")
+
+    data = body.get("data")
+    if not isinstance(data, dict):
+        raise RuntimeError("پاسخ API فاقد بخش get_product_comments است.")
+    result = data.get("get_product_comments")
+    if not isinstance(result, dict):
+        raise RuntimeError("پاسخ API فاقد بخش get_product_comments است.")
+    return result
+
+
+def parse_review_api_result(
+    result: dict[str, Any], requested_limit: int
+) -> dict[str, Any]:
+    """Normalize GraphQL review payloads while tolerating singleton objects."""
+    reviews: list[dict[str, Any]] = []
+    for item in dict_records(result.get("results")):
+        replies = [
+            {
+                "reviewer": answer.get("reviewer"),
+                "date": answer.get("date"),
+                "text": clean_html_text(answer.get("body")),
+            }
+            for answer in dict_records(item.get("answers"))
+        ]
+        reviews.append(
+            {
+                "author": item.get("name"),
+                "text": clean_html_text(item.get("text")),
+                "date": item.get("date"),
+                "rating": item.get("score"),
+                "pros": item.get("pros") or [],
+                "cons": item.get("cons") or [],
+                "likes": item.get("likes"),
+                "dislikes": item.get("dislikes"),
+                "replies": replies,
+            }
+        )
+
+    reported_count = result.get("count")
+    if reported_count is not None:
+        try:
+            reported_count = int(reported_count)
+        except (TypeError, ValueError):
+            reported_count = None
+
+    star_distribution = {
+        str(item["score"]): item.get("percentage")
+        for item in dict_records(result.get("scores"))
+        if item.get("score") is not None
+    }
+    return {
+        "reviews": reviews,
+        "reported_count": reported_count,
+        "average_score": result.get("average_score"),
+        "star_distribution": star_distribution,
+        "requested_limit": requested_limit,
+        "endpoint": f"{TECHNOLIFE_BASE}/comment",
+    }
+
+
+async def fetch_all_product_reviews(
+    product_code: str, product_url: str | None = None
+) -> dict[str, Any]:
     """
     Retrieve all available product reviews from Technolife's GraphQL endpoint.
 
     A high limit is used because this product has 40 reviews. The API response
     also reports the actual total count, allowing us to check completeness.
     """
-    code = product_code
-    if code and not code.startswith("TLP-"):
+    code = str(product_code or PRODUCT_ID)
+    if not code.startswith("TLP-"):
         code = f"TLP-{code}"
 
     variables = {
@@ -117,12 +246,7 @@ async def fetch_all_product_reviews(product_code: str) -> dict[str, Any]:
         },
     }
 
-    headers = {
-        "Accept": "application/json",
-        "Accept-Language": "fa-IR,fa;q=0.9,en;q=0.8",
-        "Referer": quote(PRODUCT_URL, safe=":/?&=#%"),
-        "Origin": TECHNOLIFE_BASE,
-    }
+    headers = build_review_headers(product_url)
 
     last_error: Exception | None = None
 
@@ -154,60 +278,11 @@ async def fetch_all_product_reviews(product_code: str) -> dict[str, Any]:
                 )
                 response.raise_for_status()
                 body = response.json()
+                result = unwrap_graphql_review_result(body)
 
-                if body.get("errors"):
-                    raise RuntimeError(
-                        f"GraphQL error: {body['errors'][0].get('message', body['errors'])}"
-                    )
-
-                result = (body.get("data") or {}).get("get_product_comments")
-                if not isinstance(result, dict):
-                    raise RuntimeError(
-                        "پاسخ API فاقد بخش get_product_comments است."
-                    )
-
-                reviews = []
-                for item in result.get("results") or []:
-                    answers = []
-                    for answer in item.get("answers") or []:
-                        answers.append(
-                            {
-                                "reviewer": answer.get("reviewer"),
-                                "date": answer.get("date"),
-                                "text": clean_html_text(answer.get("body")),
-                            }
-                        )
-
-                    reviews.append(
-                        {
-                            "author": item.get("name"),
-                            "text": clean_html_text(item.get("text")),
-                            "date": item.get("date"),
-                            "rating": item.get("score"),
-                            "pros": item.get("pros") or [],
-                            "cons": item.get("cons") or [],
-                            "likes": item.get("likes"),
-                            "dislikes": item.get("dislikes"),
-                            "replies": answers,
-                        }
-                    )
-
-                reported_count = result.get("count")
-                average_score = result.get("average_score")
-                star_distribution = {
-                    str(item.get("score")): item.get("percentage")
-                    for item in result.get("scores") or []
-                    if item.get("score") is not None
-                }
-
-                return {
-                    "reviews": reviews,
-                    "reported_count": reported_count,
-                    "average_score": average_score,
-                    "star_distribution": star_distribution,
-                    "requested_limit": variables["filter"]["limit"],
-                    "endpoint": f"{TECHNOLIFE_BASE}/comment",
-                }
+                return parse_review_api_result(
+                    result, requested_limit=variables["filter"]["limit"]
+                )
 
             except (httpx.HTTPError, ValueError, RuntimeError) as exc:
                 last_error = exc
@@ -236,7 +311,8 @@ async def enrich_product_with_all_reviews(
     """Replace the 10 embedded sample reviews with the complete API result."""
     try:
         result = await fetch_all_product_reviews(
-            product.get("product_code") or product.get("product_id") or PRODUCT_ID
+            product.get("product_code") or product.get("product_id") or PRODUCT_ID,
+            product.get("url"),
         )
 
         reviews = result["reviews"]
@@ -328,15 +404,27 @@ def load_next_data(soup: Any) -> dict[str, Any]:
     except (json.JSONDecodeError, TypeError):
         return {}
 
-    queries = (
-        root.get("props", {})
-        .get("pageProps", {})
-        .get("dehydratedState", {})
-        .get("queries", [])
+    if not isinstance(root, dict):
+        return {}
+
+    props = root.get("props")
+    page_props = props.get("pageProps") if isinstance(props, dict) else None
+    dehydrated_state = (
+        page_props.get("dehydratedState") if isinstance(page_props, dict) else None
     )
+    queries = (
+        dehydrated_state.get("queries")
+        if isinstance(dehydrated_state, dict)
+        else []
+    )
+    if not isinstance(queries, list):
+        return {}
 
     for query in queries:
-        data = query.get("state", {}).get("data")
+        if not isinstance(query, dict):
+            continue
+        state = query.get("state")
+        data = state.get("data") if isinstance(state, dict) else None
         if isinstance(data, dict) and isinstance(data.get("product_info"), dict):
             return data
 
@@ -448,32 +536,40 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     canonical_url = canonical_tag.get("href") if canonical_tag else None
 
     title_tag = soup.title
+    heading_tag = soup.select_one("h1#pdp_name, h1")
     title = (
         product_info.get("title")
         or product_ld.get("name")
+        or (heading_tag.get_text(" ", strip=True) if heading_tag else None)
         or (title_tag.get_text(strip=True) if title_tag else None)
     )
 
-    brand = product_info.get("brand") or product_ld.get("brand") or {}
-    category = product_info.get("category") or {}
-    color_items = product_info.get("color_items") or []
-    primary_color = color_items[0] if color_items else {}
+    brand_value = product_info.get("brand") or product_ld.get("brand") or {}
+    brand = brand_value if isinstance(brand_value, dict) else {"name": brand_value}
+    category_value = product_info.get("category") or {}
+    category = category_value if isinstance(category_value, dict) else {"name": category_value}
+    color_items_value = product_info.get("color_items") or []
+    color_items = color_items_value if isinstance(color_items_value, list) else [color_items_value]
+    primary_color = color_items[0] if color_items and isinstance(color_items[0], dict) else {}
 
     ld_offers = product_ld.get("offers") or {}
     if not isinstance(ld_offers, dict):
         ld_offers = {}
 
-    regular_price = primary_color.get("price", ld_offers.get("highPrice"))
-    discounted_price = primary_color.get(
-        "discounted_price", ld_offers.get("lowPrice")
-    )
+    regular_price = primary_color.get("price")
+    if regular_price is None:
+        regular_price = ld_offers.get("highPrice")
+    discounted_price = primary_color.get("discounted_price")
+    if discounted_price is None:
+        discounted_price = ld_offers.get("lowPrice")
 
     # گردآوری پیشنهادهای فروشندگان، شامل حالت‌های پرداخت اقساطی.
     offers: list[dict[str, Any]] = []
-    for color_group in page_data.get("seller_items_component", []) or []:
-        color_name = (color_group.get("color") or {}).get("value")
+    for color_group in dict_records(page_data.get("seller_items_component")):
+        color_value = color_group.get("color") or {}
+        color_name = color_value.get("value") if isinstance(color_value, dict) else color_value
 
-        for seller in color_group.get("seller_items", []) or []:
+        for seller in dict_records(color_group.get("seller_items")):
             offers.append(
                 {
                     "seller": seller.get("seller"),
@@ -489,9 +585,10 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
                 }
             )
 
-        for cluster in color_group.get("cluster_seller_items", []) or []:
-            payment_type = (cluster.get("cluster_type") or {}).get("name")
-            for seller in cluster.get("seller_items", []) or []:
+        for cluster in dict_records(color_group.get("cluster_seller_items")):
+            cluster_type = cluster.get("cluster_type") or {}
+            payment_type = cluster_type.get("name") if isinstance(cluster_type, dict) else cluster_type
+            for seller in dict_records(cluster.get("seller_items")):
                 offers.append(
                     {
                         "seller": seller.get("seller"),
@@ -509,8 +606,8 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
 
     # تبدیل مشخصات فنی گروه‌بندی‌شده به فهرست.
     specifications: list[dict[str, Any]] = []
-    for group in page_data.get("configurations_component", []) or []:
-        for item in group.get("info", []) or []:
+    for group in dict_records(page_data.get("configurations_component")):
+        for item in dict_records(group.get("info")):
             specifications.append(
                 {
                     "group": group.get("title"),
@@ -521,31 +618,39 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
 
     # نظرات نمونه‌ای که در HTML اولیه قرار گرفته‌اند.
     reviews: list[dict[str, Any]] = []
-    for review in page_data.get("sample_comments", []) or []:
+    sample_comments = page_data.get("sample_comments") or []
+    if not isinstance(sample_comments, list):
+        sample_comments = [sample_comments]
+    for review in sample_comments:
+        if not isinstance(review, dict):
+            continue
+        author = review.get("author") or {}
+        rating = review.get("reviewRating") or {}
         reviews.append(
             {
-                "author": (review.get("author") or {}).get("name"),
+                "author": author.get("name") if isinstance(author, dict) else author,
                 "text": review.get("reviewBody"),
-                "date": timestamp_from_milliseconds(
-                    review.get("datePublished")
-                ),
-                "rating": (review.get("reviewRating") or {}).get(
-                    "ratingValue"
-                ),
+                "date": timestamp_from_milliseconds(review.get("datePublished")),
+                "rating": rating.get("ratingValue") if isinstance(rating, dict) else rating,
             }
         )
 
     # اگر داده‌های Next.js موجود نبود، از نظرات JSON-LD استفاده می‌شود.
     if not reviews:
-        for review in product_ld.get("review", []) or []:
+        jsonld_reviews = product_ld.get("review") or []
+        if not isinstance(jsonld_reviews, list):
+            jsonld_reviews = [jsonld_reviews]
+        for review in jsonld_reviews:
+            if not isinstance(review, dict):
+                continue
+            author = review.get("author") or {}
+            rating = review.get("reviewRating") or {}
             reviews.append(
                 {
-                    "author": (review.get("author") or {}).get("name"),
+                    "author": author.get("name") if isinstance(author, dict) else author,
                     "text": review.get("reviewBody"),
                     "date": review.get("datePublished"),
-                    "rating": (review.get("reviewRating") or {}).get(
-                        "ratingValue"
-                    ),
+                    "rating": rating.get("ratingValue") if isinstance(rating, dict) else rating,
                 }
             )
 
@@ -553,7 +658,6 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     description_candidates = [
         product_info.get("description"),
         product_info.get("product_description"),
-        product_ld.get("description"),
     ]
     description = None
     for candidate in description_candidates:
@@ -562,6 +666,14 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
             if is_product_description(candidate):
                 description = candidate
                 break
+
+    if not description:
+        description = extract_labelled_product_description(soup)
+
+    if not description:
+        candidate = clean_html_text(product_ld.get("description"))
+        if is_product_description(candidate):
+            description = candidate
 
     if not description:
         description_selectors = (
@@ -583,21 +695,32 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
 
     # ساخت آدرس کامل تصاویر.
     images: list[str] = []
-    for image_item in product_info.get("sub_images", []) or []:
+    sub_images = product_info.get("sub_images") or []
+    if not isinstance(sub_images, list):
+        sub_images = [sub_images]
+    for image_item in sub_images:
+        if not isinstance(image_item, dict):
+            continue
         image_path = image_item.get("image")
         if image_path:
-            images.append(urljoin(page_url, image_path))
+            images.append(urljoin(page_url, str(image_path)))
 
+    jsonld_images = product_ld.get("image") or []
+    if isinstance(jsonld_images, str):
+        jsonld_images = [jsonld_images]
+    if not isinstance(jsonld_images, list):
+        jsonld_images = []
     if not images:
-        for image_path in product_ld.get("image", []) or []:
-            if image_path:
+        for image_path in jsonld_images:
+            if isinstance(image_path, str) and image_path:
                 images.append(urljoin(page_url, image_path))
 
-    main_image_path = (primary_color.get("image") or {}).get("image")
+    primary_image = primary_color.get("image") or {}
+    main_image_path = primary_image.get("image") if isinstance(primary_image, dict) else None
     if main_image_path:
         main_image = urljoin(page_url, main_image_path)
-    elif product_ld.get("image"):
-        main_image = urljoin(page_url, product_ld["image"][0])
+    elif jsonld_images and isinstance(jsonld_images[0], str):
+        main_image = urljoin(page_url, jsonld_images[0])
     else:
         main_image = None
 
@@ -614,7 +737,7 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     meta_keywords = (
         [
             item.strip()
-            for item in meta_keywords_tag.get("content", "").split(",")
+            for item in (meta_keywords_tag.get("content") or "").split(",")
             if item.strip()
         ]
         if meta_keywords_tag
@@ -622,6 +745,8 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     )
 
     aggregate_rating = product_ld.get("aggregateRating") or {}
+    if not isinstance(aggregate_rating, dict):
+        aggregate_rating = {}
     rating_average = product_info.get("score_avg")
     if rating_average is None:
         rating_average = aggregate_rating.get("ratingValue")
@@ -656,8 +781,29 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
             "بین مقدار ویژگی ANC در مشخصات و متن معرفی محصول درباره حذف نویز، احتمال ناسازگاری وجود دارد."
         )
 
-    product_id_match = re.search(r"product-(\d+)", page_url)
-    product_id = product_id_match.group(1) if product_id_match else PRODUCT_ID
+    product_path = urlparse(page_url).path
+    product_id_match = re.search(r"(?:^|/)product-(\d+)(?:/|$)", product_path)
+    if product_id_match:
+        product_id = product_id_match.group(1)
+    else:
+        product_id = None
+        for candidate_id in (
+            product_info.get("code"),
+            product_ld.get("sku"),
+            product_ld.get("mpn"),
+        ):
+            if candidate_id is None:
+                continue
+            candidate_value = str(candidate_id).strip()
+            candidate_match = re.fullmatch(r"(?:TLP[-_])?(\d+)", candidate_value, re.IGNORECASE)
+            if candidate_match:
+                product_id = candidate_match.group(1)
+                break
+        if product_id is None and canonical_url:
+            canonical_path = urlparse(urljoin(page_url, canonical_url)).path
+            canonical_match = re.search(r"(?:^|/)product-(\d+)(?:/|$)", canonical_path)
+            if canonical_match:
+                product_id = canonical_match.group(1)
 
     return {
         "product_id": product_id,
@@ -669,8 +815,15 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
             "english_name": brand.get("enName"),
         },
         "category": category.get("name"),
-        "url": product_info.get("canonical") or canonical_url or page_url,
-        "color": (primary_color.get("color") or {}).get("value"),
+        "url": urljoin(
+            page_url,
+            product_info.get("canonical") or canonical_url or page_url,
+        ),
+        "color": (
+            primary_color.get("color").get("value")
+            if isinstance(primary_color.get("color"), dict)
+            else primary_color.get("color")
+        ),
         "price": {
             "regular": regular_price,
             "discounted": discounted_price,

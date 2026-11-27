@@ -74,18 +74,33 @@ def url_segments(url: str) -> list[str]:
     return [part for part in urlparse(url).path.split("/") if part]
 
 
+def validate_category_records(records: list[dict]) -> None:
+    """Reject empty source data so a failed discovery cannot erase classifications."""
+    if not isinstance(records, list):
+        raise ValueError("The 'categories' field must be a list.")
+    if not records:
+        raise ValueError("The category source is empty; existing classifications were left untouched.")
+    if any(not isinstance(record, dict) for record in records):
+        raise ValueError("Every category source record must be a JSON object.")
+
+
 def classify(record: dict, overrides: dict[str, str]) -> tuple[str, str, bool]:
     url = str(record.get("url", "")).strip()
     name = str(record.get("name", "")).strip()
+    parsed = urlparse(url)
     segments = url_segments(url)
     category_segments = segments[1:] if segments and segments[0] == "category" else []
+
+    if (
+        parsed.scheme not in {"http", "https"}
+        or parsed.netloc.lower() not in {"www.technolife.com", "technolife.com"}
+        or not category_segments
+    ):
+        return "unknown", "invalid_or_non_category_url", True
 
     override = overrides.get(url)
     if override in ALLOWED_CLASSES:
         return override, "manual_override", False
-
-    if not url or not category_segments:
-        return "unknown", "invalid_or_non_category_url", True
 
     if name.casefold() in {x.casefold() for x in GENERIC_NAMES}:
         return "unknown", "generic_or_missing_name", True
@@ -124,9 +139,10 @@ def main() -> None:
         )
 
     source = load_json(INPUT_FILE)
+    if not isinstance(source, dict):
+        raise ValueError("The category source root must be a JSON object.")
     records = source.get("categories", [])
-    if not isinstance(records, list):
-        raise ValueError("The 'categories' field must be a list.")
+    validate_category_records(records)
 
     overrides = load_json(OVERRIDES_FILE) if OVERRIDES_FILE.exists() else {}
     if not isinstance(overrides, dict):
