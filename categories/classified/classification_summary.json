@@ -1,11 +1,11 @@
 {
   "source_count": 1867,
   "counts_by_type": {
-    "category": 1747,
-    "facet": 120
+    "category": 1806,
+    "facet": 61
   },
-  "manual_review_count": 120,
-  "manual_override_count": 0,
+  "manual_review_count": 0,
+  "manual_override_count": 120,
   "outputs": [
     "categories_classification.json",
     "real_categories.json",

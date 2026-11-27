@@ -6,13 +6,11 @@
   "headers": {},
   "user_data": {
     "__crawlee": {
-      "enqueueStrategy": "same-hostname",
-      "state": 4,
-      "crawlDepth": 1
+      "state": 4
     }
   },
   "retry_count": 0,
   "no_retry": false,
   "loaded_url": "https://www.technolife.com/category/tools",
-  "handled_at": "2026-11-27 14:00:00.276669+00:00"
+  "handled_at": "2026-11-27 14:42:58.831156+00:00"
 }

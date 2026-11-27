@@ -1,16 +1,6 @@
 {
-  "count": 120,
+  "count": 61,
   "facets": [
-    {
-      "name": "ابزار برقی",
-      "url": "https://www.technolife.com/category/tools/power-tools",
-      "parent_url": "https://www.technolife.com/category/tools",
-      "depth": 2,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
     {
       "name": "محصولات توکار",
       "url": "https://www.technolife.com/category/home-app/type-built-in",
@@ -18,28 +8,8 @@
       "depth": 2,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اره برقی",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اره زنجیری",
-      "url": "https://www.technolife.com/category/tools/power-tools/chain-saw",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "اسپیکر سیمی",
@@ -48,8 +18,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "اسپیکر ضد آب",
@@ -58,8 +28,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "اسپیکر میکروفون دار",
@@ -68,8 +38,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "اسپیکر چمدانی",
@@ -78,8 +48,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "اسپیکر کوچک",
@@ -88,38 +58,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اینورتر برق",
-      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-inverter",
-      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "بتن کن و چکش تخریب",
-      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "بلوور (دمنده)",
-      "url": "https://www.technolife.com/category/tools/power-tools/blower",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تبلت اندرویدی",
@@ -128,8 +68,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تبلت دانش آموزی",
@@ -138,8 +78,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تبلت طراحی",
@@ -148,8 +88,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تبلت قلم دار",
@@ -158,8 +98,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تبلت ویندوزی",
@@ -168,28 +108,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "تستر ولتاژ",
-      "url": "https://www.technolife.com/category/tools/precise-measurement-tool/voltage-tester",
-      "parent_url": "https://www.technolife.com/category/tools/precise-measurement-tool",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "تفنگ چسب حرارتی",
-      "url": "https://www.technolife.com/category/tools/power-tools/hot-glue-gun",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تلویزیون led",
@@ -198,8 +118,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تلویزیون oled",
@@ -208,8 +128,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تلویزیون qled",
@@ -218,8 +138,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "تلویزیون گیمینگ",
@@ -228,88 +148,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دریل",
-      "url": "https://www.technolife.com/category/tools/power-tools/drill",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دستگاه سنباده زن",
-      "url": "https://www.technolife.com/category/tools/power-tools/sander",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دستگاه فرز",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دستگاه هویه",
-      "url": "https://www.technolife.com/category/tools/power-tools/soldering-iron",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دستگاه پولیش",
-      "url": "https://www.technolife.com/category/tools/power-tools/polisher",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دستگاه چسب",
-      "url": "https://www.technolife.com/category/tools/power-tools/glue-machine",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دستگاه کارواش",
-      "url": "https://www.technolife.com/category/tools/power-tools/carwash",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دوشاخه و مادگی",
-      "url": "https://www.technolife.com/category/electrical-goods/multi-outlet/power-plug",
-      "parent_url": "https://www.technolife.com/category/electrical-goods/multi-outlet",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "زیورآلات طلا زنانه",
@@ -318,8 +158,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "زیورآلات طلا مردانه",
@@ -328,8 +168,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "ساعت صفحه مستطیلی",
@@ -338,8 +178,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "ساعت طرح اپل واچ",
@@ -348,8 +188,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "ساعت هوشمند ایرپاد دار",
@@ -358,8 +198,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "ساعت هوشمند با قابلیت مکالمه",
@@ -368,8 +208,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "ساعت هوشمند جی پی اس دار",
@@ -378,8 +218,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "ساعت هوشمند سیم کارت خور",
@@ -388,8 +228,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "ساعت هوشمند ضد آب",
@@ -398,8 +238,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "ساعت هوشمند گرد",
@@ -408,28 +248,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "سشوار صنعتی",
-      "url": "https://www.technolife.com/category/tools/power-tools/heat-gun",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "سیم سیار",
-      "url": "https://www.technolife.com/category/electrical-goods/multi-outlet/power-strip",
-      "parent_url": "https://www.technolife.com/category/electrical-goods/multi-outlet",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "شمش طلا 24 عیار",
@@ -438,38 +258,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "لوازم دستگاه هویه",
-      "url": "https://www.technolife.com/category/tools/power-tools/soldering-iron-equipment",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "لوازم دستگاه کارواش",
-      "url": "https://www.technolife.com/category/tools/power-tools/car-wash-accessories",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "لوازم یدکی ابزار برقی",
-      "url": "https://www.technolife.com/category/tools/power-tools/powertools-parts",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "لپ تاپ ips",
@@ -478,8 +268,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "لپ تاپ oled",
@@ -488,8 +278,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "لپ تاپ دانشجویی",
@@ -498,8 +288,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "لپ تاپ صنعتی",
@@ -508,8 +298,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "لپ تاپ لمسی",
@@ -518,8 +308,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "لپ تاپ گیمینگ",
@@ -528,8 +318,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "مانیتور ارزان",
@@ -538,8 +328,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "مانیتور خمیده",
@@ -548,8 +338,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "مانیتور گیمینگ",
@@ -558,28 +348,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "منگنه کوب برقی",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-stapler",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "میخکوب برقی",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-nailer",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هدفون بی سیم",
@@ -588,8 +358,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هدفون سیمی",
@@ -598,8 +368,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هدفون گیمینگ",
@@ -608,18 +378,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "همزن برقی صنعتی",
-      "url": "https://www.technolife.com/category/tools/power-tools/industrial-mixer",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری القایی",
@@ -628,8 +388,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری بیس دار",
@@ -638,8 +398,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری تایپ سی",
@@ -648,8 +408,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری ضد آب",
@@ -658,8 +418,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری فانتزی",
@@ -668,8 +428,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری مخصوص مکالمه",
@@ -678,8 +438,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری نویز کنسلینگ",
@@ -688,8 +448,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری ورزشی",
@@ -698,8 +458,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "هندزفری گردنی",
@@ -708,78 +468,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "پاور استیشن",
-      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-station",
-      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "پاور کامپیوتر",
-      "url": "https://www.technolife.com/category/pc-equipment/pc-part/power-supply",
-      "parent_url": "https://www.technolife.com/category/pc-equipment/pc-part",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "پاورژنراتور",
-      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-generator",
-      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "پریز برق",
-      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket",
-      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "پمپ سیالات",
-      "url": "https://www.technolife.com/category/tools/power-tools/fluid-pump",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "پیچ گوشتی برقی",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-screwdriver",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "کلید برق",
-      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-switch",
-      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket",
-      "depth": 3,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی 4g",
@@ -788,8 +478,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی با باتری قوی",
@@ -798,8 +488,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی با شارژر",
@@ -808,8 +498,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی براساس حافظه داخلی",
@@ -818,8 +508,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی تاشو",
@@ -828,8 +518,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی دانش آموزی",
@@ -838,8 +528,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی دکمه ای",
@@ -848,8 +538,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی شارژ سریع",
@@ -858,8 +548,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی ضد آب",
@@ -868,8 +558,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی عکاسی",
@@ -878,8 +568,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی میان رده",
@@ -888,8 +578,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی های گیمینگ",
@@ -898,8 +588,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "گوشی‌های 5G",
@@ -908,288 +598,8 @@
       "depth": 3,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اره افقی بر",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/reciprocating-saw",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اره عمود بر",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/jigsaw",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اره فارسی بر",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/miter-saw",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اره میزی",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/table-saw",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اره پروفیل بر",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/profile-cutter",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "اره گرد بر",
-      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/circular-saw",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "بتن کن",
-      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool/rotary-hammer",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دریل بادی",
-      "url": "https://www.technolife.com/category/tools/power-tools/drill/pneumatic-drill",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دریل برقی",
-      "url": "https://www.technolife.com/category/tools/power-tools/drill/electric-drill",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دریل ستونی",
-      "url": "https://www.technolife.com/category/tools/power-tools/drill/bench-drill",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دریل شارژی",
-      "url": "https://www.technolife.com/category/tools/power-tools/drill/cordless-drill",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "دریل چکشی",
-      "url": "https://www.technolife.com/category/tools/power-tools/drill/hammer-drill",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "صفحه فرز و پولیش",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/polishing-disc",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "فرز آهنگری",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/metal-angle-grinder",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "فرز انگشتی",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/die-grinder",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "فرز برقی",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/electric-grinder",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "فرز سنگبری",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/stone-angle-grinder",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "فرز مینیاتوری",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/miniature-grinder",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "فرز همه کاره",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/universal-grinder",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "لاغری و کاهش وزن",
-      "url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic/weight-loss-sup",
-      "parent_url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "لوازم جانبی فرز",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/grinder-accessories",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "مینی فرز",
-      "url": "https://www.technolife.com/category/tools/power-tools/grinders/mini-grinder",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "پاوربانک",
-      "url": "https://www.technolife.com/category/mobile/phone-accessories/power/power-bank",
-      "parent_url": "https://www.technolife.com/category/mobile/phone-accessories/power",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "پریز هوشمند",
-      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket/smart-plug",
-      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "چاقی و افزایش وزن",
-      "url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic/weight-gain-sup",
-      "parent_url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "چکش تخریب",
-      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool/demolition-hammer",
-      "parent_url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "کابل برق",
-      "url": "https://www.technolife.com/category/pc-equipment/accessory/cable-connector/power-cable",
-      "parent_url": "https://www.technolife.com/category/pc-equipment/accessory/cable-connector",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
-    },
-    {
-      "name": "کمربند بدنسازی",
-      "url": "https://www.technolife.com/category/sports-travel/sportswear/sports-accessories/weight-belts",
-      "parent_url": "https://www.technolife.com/category/sports-travel/sportswear/sports-accessories",
-      "depth": 4,
-      "name_source": "anchor",
-      "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     },
     {
       "name": "کابل تایپ سی",
@@ -1198,8 +608,8 @@
       "depth": 5,
       "name_source": "anchor",
       "record_type": "facet",
-      "classification_reason": "facet_url_segment_requires_semantic_review",
-      "manual_review_required": true
+      "classification_reason": "manual_override",
+      "manual_review_required": false
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "count": 1747,
+  "count": 1806,
   "categories": [
     {
       "name": "ابزارآلات و تجهیزات",
@@ -239,6 +239,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "ابزار برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools",
+      "parent_url": "https://www.technolife.com/category/tools",
+      "depth": 2,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -1702,6 +1712,26 @@
       "manual_review_required": false
     },
     {
+      "name": "اره برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "اره زنجیری",
+      "url": "https://www.technolife.com/category/tools/power-tools/chain-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "استابلایزر دوربین",
       "url": "https://www.technolife.com/category/multimedia/camera-accessory/camera-stabilizer",
       "parent_url": "https://www.technolife.com/category/multimedia/camera-accessory",
@@ -1962,6 +1992,16 @@
       "manual_review_required": false
     },
     {
+      "name": "اینورتر برق",
+      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-inverter",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "اینورتر جوشکاری",
       "url": "https://www.technolife.com/category/tools/welding-cutting-tools/welding-inverter",
       "parent_url": "https://www.technolife.com/category/tools/welding-cutting-tools",
@@ -2162,6 +2202,16 @@
       "manual_review_required": false
     },
     {
+      "name": "بتن کن و چکش تخریب",
+      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "بخاری استوک",
       "url": "https://www.technolife.com/category/stock-products/stock-home-appliances/stock-heater",
       "parent_url": "https://www.technolife.com/category/stock-products/stock-home-appliances",
@@ -2259,6 +2309,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "بلوور (دمنده)",
+      "url": "https://www.technolife.com/category/tools/power-tools/blower",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -2502,6 +2562,16 @@
       "manual_review_required": false
     },
     {
+      "name": "تستر ولتاژ",
+      "url": "https://www.technolife.com/category/tools/precise-measurement-tool/voltage-tester",
+      "parent_url": "https://www.technolife.com/category/tools/precise-measurement-tool",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "تشک مواج",
       "url": "https://www.technolife.com/category/health-beauty/health/wavy-mat",
       "parent_url": "https://www.technolife.com/category/health-beauty/health",
@@ -2519,6 +2589,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "تفنگ چسب حرارتی",
+      "url": "https://www.technolife.com/category/tools/power-tools/hot-glue-gun",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -2772,6 +2852,16 @@
       "manual_review_required": false
     },
     {
+      "name": "دریل",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "دستبند طلا",
       "url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel/gold-bracelet",
       "parent_url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel",
@@ -2882,6 +2972,66 @@
       "manual_review_required": false
     },
     {
+      "name": "دستگاه سنباده زن",
+      "url": "https://www.technolife.com/category/tools/power-tools/sander",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دستگاه فرز",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دستگاه هویه",
+      "url": "https://www.technolife.com/category/tools/power-tools/soldering-iron",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دستگاه پولیش",
+      "url": "https://www.technolife.com/category/tools/power-tools/polisher",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دستگاه چسب",
+      "url": "https://www.technolife.com/category/tools/power-tools/glue-machine",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دستگاه کارواش",
+      "url": "https://www.technolife.com/category/tools/power-tools/carwash",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "دفتر و کاغذ",
       "url": "https://www.technolife.com/category/art-culture/stationery/paper-notebooks",
       "parent_url": "https://www.technolife.com/category/art-culture/stationery",
@@ -2989,6 +3139,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "دوشاخه و مادگی",
+      "url": "https://www.technolife.com/category/electrical-goods/multi-outlet/power-plug",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/multi-outlet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -3392,6 +3552,16 @@
       "manual_review_required": false
     },
     {
+      "name": "سشوار صنعتی",
+      "url": "https://www.technolife.com/category/tools/power-tools/heat-gun",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "سلفون بسته بندی",
       "url": "https://www.technolife.com/category/tools/packaging/packaging-films",
       "parent_url": "https://www.technolife.com/category/tools/packaging",
@@ -3529,6 +3699,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "سیم سیار",
+      "url": "https://www.technolife.com/category/electrical-goods/multi-outlet/power-strip",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/multi-outlet",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -4442,6 +4622,26 @@
       "manual_review_required": false
     },
     {
+      "name": "لوازم دستگاه هویه",
+      "url": "https://www.technolife.com/category/tools/power-tools/soldering-iron-equipment",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "لوازم دستگاه کارواش",
+      "url": "https://www.technolife.com/category/tools/power-tools/car-wash-accessories",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "لوازم رسم",
       "url": "https://www.technolife.com/category/art-culture/stationery/drawing-supplies",
       "parent_url": "https://www.technolife.com/category/art-culture/stationery",
@@ -4549,6 +4749,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "لوازم یدکی ابزار برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/powertools-parts",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -5172,6 +5382,16 @@
       "manual_review_required": false
     },
     {
+      "name": "منگنه کوب برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-stapler",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "منگنه کوب دستی",
       "url": "https://www.technolife.com/category/tools/hand-tools/staple-gun",
       "parent_url": "https://www.technolife.com/category/tools/hand-tools",
@@ -5349,6 +5569,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "میخکوب برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-nailer",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -5532,6 +5762,16 @@
       "manual_review_required": false
     },
     {
+      "name": "همزن برقی صنعتی",
+      "url": "https://www.technolife.com/category/tools/power-tools/industrial-mixer",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "هندزفری استوک",
       "url": "https://www.technolife.com/category/stock-products/stock-accessories/stock-handsfree",
       "parent_url": "https://www.technolife.com/category/stock-products/stock-accessories",
@@ -5682,6 +5922,26 @@
       "manual_review_required": false
     },
     {
+      "name": "پاور استیشن",
+      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-station",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "پاور کامپیوتر",
+      "url": "https://www.technolife.com/category/pc-equipment/pc-part/power-supply",
+      "parent_url": "https://www.technolife.com/category/pc-equipment/pc-part",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "پاوربانک استوک",
       "url": "https://www.technolife.com/category/stock-products/stock-accessories/stock-powerbank",
       "parent_url": "https://www.technolife.com/category/stock-products/stock-accessories",
@@ -5689,6 +5949,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "پاورژنراتور",
+      "url": "https://www.technolife.com/category/electrical-goods/emergency-power/power-generator",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/emergency-power",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -5832,6 +6102,16 @@
       "manual_review_required": false
     },
     {
+      "name": "پریز برق",
+      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "پریز تلفن",
       "url": "https://www.technolife.com/category/electrical-goods/switch-socket/telephone-socket",
       "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket",
@@ -5859,6 +6139,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "پمپ سیالات",
+      "url": "https://www.technolife.com/category/tools/power-tools/fluid-pump",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -5969,6 +6259,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "پیچ گوشتی برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-screwdriver",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -6359,6 +6659,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "کلید برق",
+      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-switch",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket",
+      "depth": 3,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -7232,6 +7542,16 @@
       "manual_review_required": false
     },
     {
+      "name": "اره افقی بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/reciprocating-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "اره دستی",
       "url": "https://www.technolife.com/category/tools/hand-tools/saw/hand-saw",
       "parent_url": "https://www.technolife.com/category/tools/hand-tools/saw",
@@ -7242,6 +7562,46 @@
       "manual_review_required": false
     },
     {
+      "name": "اره عمود بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/jigsaw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "اره فارسی بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/miter-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "اره میزی",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/table-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "اره پروفیل بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/profile-cutter",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "اره کناف بر",
       "url": "https://www.technolife.com/category/tools/hand-tools/saw/drywall-saw",
       "parent_url": "https://www.technolife.com/category/tools/hand-tools/saw",
@@ -7249,6 +7609,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "اره گرد بر",
+      "url": "https://www.technolife.com/category/tools/power-tools/electric-saw/circular-saw",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/electric-saw",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -7769,6 +8139,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "بتن کن",
+      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool/rotary-hammer",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -8749,6 +9129,56 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "دریل بادی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/pneumatic-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دریل برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/electric-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دریل ستونی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/bench-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دریل شارژی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/cordless-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "دریل چکشی",
+      "url": "https://www.technolife.com/category/tools/power-tools/drill/hammer-drill",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/drill",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -10302,6 +10732,16 @@
       "manual_review_required": false
     },
     {
+      "name": "صفحه فرز و پولیش",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/polishing-disc",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "صندلی ماساژور",
       "url": "https://www.technolife.com/category/health-beauty/health/massage-tools/massage-chairs",
       "parent_url": "https://www.technolife.com/category/health-beauty/health/massage-tools",
@@ -10549,6 +10989,66 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "فرز آهنگری",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/metal-angle-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "فرز انگشتی",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/die-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "فرز برقی",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/electric-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "فرز سنگبری",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/stone-angle-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "فرز مینیاتوری",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/miniature-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
+      "name": "فرز همه کاره",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/universal-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -10869,6 +11369,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "لاغری و کاهش وزن",
+      "url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic/weight-loss-sup",
+      "parent_url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -11209,6 +11719,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "لوازم جانبی فرز",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/grinder-accessories",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -12082,6 +12602,16 @@
       "manual_review_required": false
     },
     {
+      "name": "مینی فرز",
+      "url": "https://www.technolife.com/category/tools/power-tools/grinders/mini-grinder",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/grinders",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "مینی واش",
       "url": "https://www.technolife.com/category/home-app/electric/cleaning/mini-wash",
       "parent_url": "https://www.technolife.com/category/home-app/electric/cleaning",
@@ -12482,6 +13012,16 @@
       "manual_review_required": false
     },
     {
+      "name": "پاوربانک",
+      "url": "https://www.technolife.com/category/mobile/phone-accessories/power/power-bank",
+      "parent_url": "https://www.technolife.com/category/mobile/phone-accessories/power",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "پاپ کورن ساز",
       "url": "https://www.technolife.com/category/home-app/electric/cooking/popcorn-maker",
       "parent_url": "https://www.technolife.com/category/home-app/electric/cooking",
@@ -12629,6 +13169,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "پریز هوشمند",
+      "url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket/smart-plug",
+      "parent_url": "https://www.technolife.com/category/electrical-goods/switch-socket/power-socket",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -12912,6 +13462,16 @@
       "manual_review_required": false
     },
     {
+      "name": "چاقی و افزایش وزن",
+      "url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic/weight-gain-sup",
+      "parent_url": "https://www.technolife.com/category/health-beauty/supplements/dietary-therapeutic",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "چای ساز",
       "url": "https://www.technolife.com/category/home-app/electric/drink-maker/tea-maker",
       "parent_url": "https://www.technolife.com/category/home-app/electric/drink-maker",
@@ -13062,6 +13622,16 @@
       "manual_review_required": false
     },
     {
+      "name": "چکش تخریب",
+      "url": "https://www.technolife.com/category/tools/power-tools/demolition-tool/demolition-hammer",
+      "parent_url": "https://www.technolife.com/category/tools/power-tools/demolition-tool",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
+      "manual_review_required": false
+    },
+    {
       "name": "ژل ابرو",
       "url": "https://www.technolife.com/category/health-beauty/cosmetic/eyebrow-makeup/eyebrow-gel",
       "parent_url": "https://www.technolife.com/category/health-beauty/cosmetic/eyebrow-makeup",
@@ -13129,6 +13699,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "کابل برق",
+      "url": "https://www.technolife.com/category/pc-equipment/accessory/cable-connector/power-cable",
+      "parent_url": "https://www.technolife.com/category/pc-equipment/accessory/cable-connector",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {
@@ -13569,6 +14149,16 @@
       "name_source": "anchor",
       "record_type": "category",
       "classification_reason": "ordinary_category_path",
+      "manual_review_required": false
+    },
+    {
+      "name": "کمربند بدنسازی",
+      "url": "https://www.technolife.com/category/sports-travel/sportswear/sports-accessories/weight-belts",
+      "parent_url": "https://www.technolife.com/category/sports-travel/sportswear/sports-accessories",
+      "depth": 4,
+      "name_source": "anchor",
+      "record_type": "category",
+      "classification_reason": "manual_override",
       "manual_review_required": false
     },
     {

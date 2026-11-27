@@ -1,0 +1,25 @@
+{
+  "relation_count": 5,
+  "relations": [
+    {
+      "product_id": "169073",
+      "category_url": "https://www.technolife.com/category/tools"
+    },
+    {
+      "product_id": "41957",
+      "category_url": "https://www.technolife.com/category/tools"
+    },
+    {
+      "product_id": "447507",
+      "category_url": "https://www.technolife.com/category/tools"
+    },
+    {
+      "product_id": "58399",
+      "category_url": "https://www.technolife.com/category/tools"
+    },
+    {
+      "product_id": "593645",
+      "category_url": "https://www.technolife.com/category/tools"
+    }
+  ]
+}
