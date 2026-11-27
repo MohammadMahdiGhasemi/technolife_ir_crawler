@@ -1,0 +1,208 @@
+{
+  "source": "https://www.technolife.com/",
+  "extraction_method": "Crawlee BeautifulSoupCrawler; homepage header/nav anchors",
+  "candidate_count": 40,
+  "review_required": true,
+  "categories": [
+    {
+      "name": "از زبان مشتریان تکنولایف",
+      "url": "https://www.technolife.com/staticpage/page-16/%D8%A7%D8%B2%20%D8%B2%D8%A8%D8%A7%D9%86%20%D9%85%D8%B4%D8%AA%D8%B1%DB%8C%D8%A7%D9%86%20%D8%AA%DA%A9%D9%86%D9%88%D9%84%D8%A7%DB%8C%D9%81",
+      "source": "header/nav"
+    },
+    {
+      "name": "اسپیکر",
+      "url": "https://www.technolife.com/category/multimedia/speaker",
+      "source": "header/nav"
+    },
+    {
+      "name": "اهداف و تعهدهای ما",
+      "url": "https://www.technolife.com/staticpage/page-3/%D8%A7%D9%87%D8%AF%D8%A7%D9%81%20%D9%88%20%D8%AA%D8%B9%D9%87%D8%AF%20%D9%87%D8%A7%DB%8C%20%D8%AA%DA%A9%D9%86%D9%88%20%D9%84%D8%A7%DB%8C%D9%81",
+      "source": "header/nav"
+    },
+    {
+      "name": "اپلیکیشن تکنولایف",
+      "url": "https://www.technolife.com/landings/download-app",
+      "source": "header/nav"
+    },
+    {
+      "name": "بخاری",
+      "url": "https://www.technolife.com/category/home-app/electric/airtreatment/heater",
+      "source": "header/nav"
+    },
+    {
+      "name": "بلک فرایدی",
+      "url": "https://www.technolife.com/landings/blackfriday",
+      "source": "header/nav"
+    },
+    {
+      "name": "تبلت",
+      "url": "https://www.technolife.com/category/tablet-equipment/tablet",
+      "source": "header/nav"
+    },
+    {
+      "name": "تخفیف بلک فرایدی",
+      "url": "https://www.technolife.com/landings/blackfriday",
+      "source": "header/nav"
+    },
+    {
+      "name": "تضمین رجیستری",
+      "url": "https://www.technolife.com/staticpage/page-10/%D8%AA%D8%B6%D9%85%DB%8C%D9%86%20%D8%B1%D8%AC%DB%8C%D8%B3%D8%AA%D8%B1%DB%8C",
+      "source": "header/nav"
+    },
+    {
+      "name": "تکنولایف در یک نگاه",
+      "url": "https://www.technolife.com/staticpage/page-2/%D8%A2%D8%B4%D9%86%D8%A7%DB%8C%DB%8C%20%D9%85%D8%AE%D8%AA%D8%B5%D8%B1%20%D8%A8%D8%A7%20%D8%AA%DA%A9%D9%86%D9%88%D9%84%D8%A7%DB%8C%D9%81",
+      "source": "header/nav"
+    },
+    {
+      "name": "حریم خصوصی کاربران",
+      "url": "https://www.technolife.com/staticpage/page-15/%D8%AD%D8%B1%DB%8C%D9%85%20%D8%AE%D8%B5%D9%88%D8%B5%DB%8C%20%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1%D8%A7%D9%86",
+      "source": "header/nav"
+    },
+    {
+      "name": "خرید اقساطی",
+      "url": "https://www.technolife.com/landings/installment-payment",
+      "source": "header/nav"
+    },
+    {
+      "name": "خرید طلا",
+      "url": "https://www.technolife.com/category/gold-silver-jewel",
+      "source": "header/nav"
+    },
+    {
+      "name": "خرید لپ تاپ",
+      "url": "https://www.technolife.com/category/laptop-equipment/laptop",
+      "source": "header/nav"
+    },
+    {
+      "name": "خرید گوشی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone",
+      "source": "header/nav"
+    },
+    {
+      "name": "راهنمای خرید از تکنولایف",
+      "url": "https://www.technolife.com/staticpage/page-5/%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D8%AE%D8%B1%DB%8C%D8%AF%20%D8%A7%D8%B2%20%D8%AA%DA%A9%D9%86%D9%88%D9%84%D8%A7%DB%8C%D9%81",
+      "source": "header/nav"
+    },
+    {
+      "name": "راهنمای خرید اقساطی",
+      "url": "https://www.technolife.com/landings/installment-payment",
+      "source": "header/nav"
+    },
+    {
+      "name": "راهنمای مرجوعی در سایت",
+      "url": "https://www.technolife.com/staticpage/page-19/%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%85%D8%B1%D8%AC%D9%88%D8%B9%DB%8C%20%D8%AF%D8%B1%20%D8%B3%D8%A7%DB%8C%D8%AA",
+      "source": "header/nav"
+    },
+    {
+      "name": "رهگیری سفارش‌ها",
+      "url": "https://www.technolife.com/staticpage/page-13/%D9%85%DA%A9%D8%A7%D9%86%20%DB%8C%D8%A7%D8%A8%DB%8C%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D9%87%D8%A7%DB%8C%20%D8%AE%D8%A7%D8%B1%D8%AC%20%D8%A7%D8%B2%20%D8%AA%D9%87%D8%B1%D8%A7%D9%86",
+      "source": "header/nav"
+    },
+    {
+      "name": "روش های خرید از تکنولایف",
+      "url": "https://www.technolife.com/staticpage/page-7/%D8%B1%D9%88%D8%B4%20%D9%87%D8%A7%DB%8C%20%D8%AE%D8%B1%DB%8C%D8%AF%20%D8%A7%D8%B2%20%D8%AA%DA%A9%D9%86%D9%88%D9%84%D8%A7%DB%8C%D9%81",
+      "source": "header/nav"
+    },
+    {
+      "name": "رویه‌های بازگرداندن کالا",
+      "url": "https://www.technolife.com/staticpage/page-11/%D8%B1%D9%88%DB%8C%D9%87%20%D9%87%D8%A7%DB%8C%20%D8%A8%D8%A7%D8%B2%DA%AF%D8%B1%D8%AF%D8%A7%D9%86%D8%AF%D9%86%20%DA%A9%D8%A7%D9%84%D8%A7",
+      "source": "header/nav"
+    },
+    {
+      "name": "ساعت هوشمند",
+      "url": "https://www.technolife.com/category/wearable-gadget/smartwatch",
+      "source": "header/nav"
+    },
+    {
+      "name": "سشوار",
+      "url": "https://www.technolife.com/category/health-beauty/electrical-personal-care/hair-styling-tools/hair-dryer",
+      "source": "header/nav"
+    },
+    {
+      "name": "سوالات متداول",
+      "url": "https://www.technolife.com/faq",
+      "source": "header/nav"
+    },
+    {
+      "name": "سوالات متداول رجیستری",
+      "url": "https://www.technolife.com/staticpage/page-12/%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA%20%D9%85%D8%AA%D8%AF%D8%A7%D9%88%D9%84%20%D8%B1%D8%AC%DB%8C%D8%B3%D8%AA%D8%B1%DB%8C",
+      "source": "header/nav"
+    },
+    {
+      "name": "سکه پارسیان",
+      "url": "https://www.technolife.com/category/gold-silver-jewel/sekke-tala/sekke-parsian",
+      "source": "header/nav"
+    },
+    {
+      "name": "شیوه‌ها و هزینه ارسال",
+      "url": "https://www.technolife.com/staticpage/page-9/%D8%B1%D9%88%D8%B4%E2%80%8C%D9%87%D8%A7%20%D9%88%20%D9%87%D8%B2%DB%8C%D9%86%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%A7%D8%B1%D8%B3%D8%A7%D9%84",
+      "source": "header/nav"
+    },
+    {
+      "name": "ضمانت هفت‌روزه تکنولایف",
+      "url": "https://www.technolife.com/staticpage/page-8/%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7%20%D8%B6%D9%85%D8%A7%D9%86%D8%AA%20%D9%87%D9%81%D8%AA%20%D8%B1%D9%88%D8%B2%D9%87%20%D8%AA%DA%A9%D9%86%D9%88%D9%84%D8%A7%DB%8C%D9%81",
+      "source": "header/nav"
+    },
+    {
+      "name": "فروشگاه های حضوری",
+      "url": "https://www.technolife.com/staticpage/page-55/%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%AD%D8%B6%D9%88%D8%B1%DB%8C%20%D8%AA%DA%A9%D9%86%D9%88%D9%84%D8%A7%DB%8C%D9%81",
+      "source": "header/nav"
+    },
+    {
+      "name": "لوازم خانگی برقی",
+      "url": "https://www.technolife.com/category/home-app/electric",
+      "source": "header/nav"
+    },
+    {
+      "name": "مقایسه گوشی",
+      "url": "https://www.technolife.com/compare",
+      "source": "header/nav"
+    },
+    {
+      "name": "هارد اکسترنال",
+      "url": "https://www.technolife.com/category/pc-equipment/storage-devices/hard-drive/hdd/external-hard-drive",
+      "source": "header/nav"
+    },
+    {
+      "name": "چرا تکنولایف؟",
+      "url": "https://www.technolife.com/staticpage/page-1/%D8%A8%D9%87%20%D8%AA%DA%A9%D9%86%D9%88%D9%84%D8%A7%DB%8C%D9%81%20%D8%AE%D9%88%D8%B4%20%D8%A2%D9%85%D8%AF%DB%8C%D8%AF",
+      "source": "header/nav"
+    },
+    {
+      "name": "کالاهای استوک جدید",
+      "url": "https://www.technolife.com/category/stock-products",
+      "source": "header/nav"
+    },
+    {
+      "name": "کوله پشتی و چمدان",
+      "url": "https://www.technolife.com/category/sports-travel/bags",
+      "source": "header/nav"
+    },
+    {
+      "name": "گزارش سال 1403",
+      "url": "https://www.technolife.com/image/technolife_1403.pdf",
+      "source": "header/nav"
+    },
+    {
+      "name": "گوشی آیفون",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/brand-apple",
+      "source": "header/nav"
+    },
+    {
+      "name": "گوشی سامسونگ",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/brand-samsung",
+      "source": "header/nav"
+    },
+    {
+      "name": "گوشی شیائومی",
+      "url": "https://www.technolife.com/category/mobile/mobile-phone/brand-xiaomi",
+      "source": "header/nav"
+    },
+    {
+      "name": "گیمینگ",
+      "url": "https://www.technolife.com/gaming",
+      "source": "header/nav"
+    }
+  ]
+}
