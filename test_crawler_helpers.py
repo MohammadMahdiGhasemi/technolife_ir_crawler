@@ -26,6 +26,7 @@ from technolife_crawler import (
     parse_review_api_result,
     unwrap_graphql_review_result,
     rating_source_conflicts,
+    detect_visible_price_unit,
 )
 
 
@@ -576,6 +577,50 @@ class ProductCrawlerHelperTests(unittest.TestCase):
         self.assertEqual(product["price"]["discounted"], 800)
         self.assertEqual(product["color"], "مشکی")
         self.assertEqual(product["seo"]["meta_keywords"], [])
+
+    def test_visible_primary_price_label_verifies_toman_without_trusting_jsonld_currency(self) -> None:
+        next_data = {
+            "props": {"pageProps": {"dehydratedState": {"queries": [{
+                "state": {"data": {"product_info": {
+                    "title": "محصول آزمایشی",
+                    "color_items": [{"price": 1000000, "discounted_price": 800000}],
+                }}}
+            }]}}}
+        }
+        json_ld = {
+            "@type": "Product",
+            "name": "محصول آزمایشی",
+            "offers": {"@type": "AggregateOffer", "priceCurrency": "IRR", "lowPrice": 800000},
+        }
+        soup = BeautifulSoup(
+            '<html><body><script id="__NEXT_DATA__"></script>'
+            '<script type="application/ld+json"></script>'
+            '<div>1,000,000 800,000 تومان</div></body></html>',
+            "html.parser",
+        )
+        soup.select_one("#__NEXT_DATA__").string = json.dumps(next_data, ensure_ascii=False)
+        soup.select_one('script[type="application/ld+json"]').string = json.dumps(json_ld)
+        product = extract_product(soup, "https://www.technolife.com/product-123/")
+        self.assertEqual(product["price"]["currency"], "تومان")
+        self.assertIsNone(product["price"]["currency_code"])
+        self.assertEqual(product["price"]["source_currency_code"], "IRR")
+        self.assertEqual(product["price"]["unit_status"], "verified_source_display_unit")
+        self.assertTrue(any("JSON-LD" in note and "تومان" in note for note in product["data_quality_notes"]))
+
+    def test_visible_price_unit_accepts_persian_digits_and_prefix_labels(self) -> None:
+        soup = BeautifulSoup(
+            '<html><body><p>تومان ۸۰۰٬۰۰۰</p></body></html>',
+            "html.parser",
+        )
+        self.assertEqual(detect_visible_price_unit(soup, 1000000, 800000), "تومان")
+
+    def test_visible_price_unit_is_not_inferred_from_unrelated_currency_mentions(self) -> None:
+        soup = BeautifulSoup(
+            '<html><body><p>اعتبار خرید 300 میلیون تومان</p>'
+            '<p>قیمت محصول 800,000</p></body></html>',
+            "html.parser",
+        )
+        self.assertIsNone(detect_visible_price_unit(soup, 1000000, 800000))
 
     def test_jsonld_currency_is_preserved_as_source_not_assigned_to_raw_price(self) -> None:
         next_data = {

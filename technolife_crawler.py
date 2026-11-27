@@ -526,6 +526,52 @@ def clean_meta_text(value: str | None) -> str | None:
     return value or None
 
 
+
+def detect_visible_price_unit(
+    soup: Any,
+    regular_price: Any = None,
+    discounted_price: Any = None,
+) -> str | None:
+    """Detect a currency label adjacent to one of this product's primary prices."""
+    body = soup.body if getattr(soup, "body", None) is not None else soup
+    visible_text = body.get_text(" ", strip=True)
+    digit_map = str.maketrans(
+        "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩",
+        "01234567890123456789",
+    )
+    visible_text = visible_text.translate(digit_map).replace("\u00a0", " ")
+    visible_text = visible_text.replace("٬", ",").replace("،", ",")
+    visible_text = re.sub(r"\s+", " ", visible_text)
+
+    price_variants: list[str] = []
+    for value in (discounted_price, regular_price):
+        if value is None:
+            continue
+        try:
+            numeric_value = int(float(value))
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if numeric_value < 0:
+            continue
+        for variant in (f"{numeric_value:,}", str(numeric_value)):
+            if variant not in price_variants:
+                price_variants.append(variant)
+
+    if not price_variants:
+        return None
+
+    for label in ("تومان", "ریال"):
+        for match in re.finditer(re.escape(label), visible_text):
+            prefix = visible_text[max(0, match.start() - 48):match.start()].rstrip()
+            suffix = visible_text[match.end():match.end() + 48].lstrip()
+            if any(
+                re.search(rf"(?<!\d){re.escape(variant)}\s*$", prefix)
+                or re.match(rf"{re.escape(variant)}(?!\d)", suffix)
+                for variant in price_variants
+            ):
+                return label
+    return None
+
 def rating_source_conflicts(
     product_info: dict[str, Any], aggregate_rating: dict[str, Any]
 ) -> list[str]:
@@ -781,10 +827,23 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     if review_count is None:
         review_count = aggregate_rating.get("reviewCount")
 
+    # واحد را فقط وقتی تأیید می‌کنیم که برچسب تومان/ریال کنار یکی از
+    # قیمت‌های اصلی همین محصول در متن قابل مشاهده صفحه آمده باشد.
+    visible_price_unit = detect_visible_price_unit(
+        soup, regular_price=regular_price, discounted_price=discounted_price
+    )
+
     # ثبت تناقض‌های احتمالی صفحه، بدون تغییر دادن داده اصلی.
-    data_quality_notes: list[str] = [
-        "واحد نمایش قیمت (ریال/تومان) باید مستقلاً تأیید شود؛ مقدار خام بدون تبدیل نگهداری شده است."
-    ]
+    data_quality_notes: list[str] = []
+    if not visible_price_unit and (regular_price is not None or discounted_price is not None):
+        data_quality_notes.append(
+            "واحد نمایش قیمت در HTML قابل تأیید نبود؛ مقدار خام بدون تبدیل نگهداری شده است."
+        )
+    if visible_price_unit == "تومان" and str(ld_offers.get("priceCurrency") or "").upper() == "IRR":
+        data_quality_notes.append(
+            "برچسب قیمت قابل مشاهده صفحه «تومان» است، اما JSON-LD مقدار priceCurrency=IRR را اعلام می‌کند؛ "
+            "واحد نمایش از HTML ثبت شد و ادعای JSON-LD جداگانه حفظ شد."
+        )
     data_quality_notes.extend(
         rating_source_conflicts(product_info, aggregate_rating)
     )
@@ -856,13 +915,15 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
         "price": {
             "regular": regular_price,
             "discounted": discounted_price,
-            # JSON-LD declares IRR, but live product pages render these same
-            # numeric values with the Toman label. Preserve the source claim
-            # separately and do not assign it to raw values without resolution.
-            "currency": None,
+            "currency": visible_price_unit,
             "currency_code": None,
             "source_currency_code": ld_offers.get("priceCurrency"),
-            "unit_status": "unverified_source_metadata" if regular_price is not None or discounted_price is not None else "unverified",
+            "unit_status": (
+                "verified_source_display_unit"
+                if visible_price_unit
+                else "unverified_source_metadata" if regular_price is not None or discounted_price is not None
+                else "unverified"
+            ),
             "discount_percent": primary_color.get("discount"),
         },
         "rating": {
