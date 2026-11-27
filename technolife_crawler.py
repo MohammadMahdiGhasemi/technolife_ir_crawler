@@ -370,6 +370,33 @@ def extract_breadcrumbs(soup: Any) -> list[dict[str, Any]]:
     return breadcrumbs
 
 
+def infer_model_from_title(title: str | None) -> str | None:
+    """Fallback model extraction when the site's structured model field is empty."""
+    if not title:
+        return None
+    for pattern in (
+        r"مدل\\s+([A-Za-z0-9][A-Za-z0-9._/-]*)",
+        r"کد\\s+([A-Za-z0-9][A-Za-z0-9._/-]*)",
+    ):
+        match = re.search(pattern, title, flags=re.IGNORECASE)
+        if match:
+            return match.group(1).strip(" .،,؛")
+    matches = re.findall(
+        r"\\b(?=[A-Za-z0-9._/-]*[A-Za-z])(?=[A-Za-z0-9._/-]*\\d)[A-Za-z0-9][A-Za-z0-9._/-]*\\b",
+        title,
+    )
+    return matches[-1] if matches else None
+
+
+def clean_meta_text(value: str | None) -> str | None:
+    """Normalize whitespace and trim separator artifacts without inventing text."""
+    if not value:
+        return None
+    value = value.replace(";", " ")
+    value = re.sub(r"\\s+", " ", value).strip(" ،؛|-/")
+    return value or None
+
+
 def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     """استخراج مشخصات، قیمت، فروشندگان، توضیحات، تصاویر و نظرات."""
     product_ld = load_json_ld_product(soup)
@@ -481,13 +508,24 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
                 }
             )
 
-    # متن معرفی و نقد و بررسی محصول در HTML صفحه قرار دارد.
-    description_tag = soup.select_one("div.review_content")
-    description = (
-        description_tag.get_text("\n", strip=True)
-        if description_tag
-        else None
+    # متن معرفی محصول ممکن است بسته به قالب صفحه در یکی از این کانتینرها باشد.
+    description_selectors = (
+        "div.review_content",
+        "[class*='review_content']",
+        "[class*='product-description']",
+        "[class*='productDescription']",
+        "[itemprop='description']",
+        "div[class*='description']",
     )
+    description = None
+    for selector in description_selectors:
+        description_tag = soup.select_one(selector)
+        if description_tag:
+            candidate = description_tag.get_text("\\n", strip=True)
+            candidate = re.sub(r"\\n{3,}", "\\n\\n", candidate).strip()
+            if len(candidate) >= 80:
+                description = candidate
+                break
 
     # ساخت آدرس کامل تصاویر.
     images: list[str] = []
@@ -516,10 +554,8 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     meta_description_tag = soup.select_one('meta[name="description"]')
     meta_keywords_tag = soup.select_one('meta[name="keywords"]')
 
-    meta_description = (
-        meta_description_tag.get("content")
-        if meta_description_tag
-        else None
+    meta_description = clean_meta_text(
+        meta_description_tag.get("content") if meta_description_tag else None
     )
     meta_keywords = (
         [
@@ -541,7 +577,9 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
         review_count = aggregate_rating.get("reviewCount")
 
     # ثبت تناقض‌های احتمالی صفحه، بدون تغییر دادن داده اصلی.
-    data_quality_notes: list[str] = []
+    data_quality_notes: list[str] = [
+        "واحد نمایش قیمت (ریال/تومان) باید مستقلاً تأیید شود؛ مقدار خام بدون تبدیل نگهداری شده است."
+    ]
 
     if title and "XM5" in title.upper() and meta_description:
         if "XM6" in meta_description.upper():
@@ -571,7 +609,7 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
         "product_id": product_id,
         "product_code": product_info.get("code") or product_ld.get("sku"),
         "title": title,
-        "model": product_info.get("model"),
+        "model": product_info.get("model") or infer_model_from_title(title),
         "brand": {
             "name": brand.get("name"),
             "english_name": brand.get("enName"),
@@ -583,6 +621,7 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
             "regular": regular_price,
             "discounted": discounted_price,
             "currency": ld_offers.get("priceCurrency"),
+            "unit_status": "unverified_site_display_unit",
             "discount_percent": primary_color.get("discount"),
         },
         "rating": {

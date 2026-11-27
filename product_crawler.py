@@ -246,7 +246,8 @@ async def main() -> None:
     products = load_existing_products()
     relations = load_existing_relations()
 
-    category_by_url = {item["url"]: item for item in selected}
+    category_by_url = {item["url"]: item for item in categories}
+    selected_category_urls = {item["url"] for item in selected}
     category_product_ids: dict[str, set[str]] = {
         item["url"]: set() for item in selected
     }
@@ -304,9 +305,27 @@ async def main() -> None:
 
                 products[product_id] = product
 
-                for category_url in product_category_map.get(product_id, set()):
+                # Keep the discovery category and also link the product to every
+                # known category in its breadcrumb trail (many-to-many relation).
+                discovered_categories = set(product_category_map.get(product_id, set()))
+                for breadcrumb in product.get("breadcrumbs", []) or []:
+                    breadcrumb_url = breadcrumb.get("url")
+                    if breadcrumb_url:
+                        normalized = urljoin("https://www.technolife.com/", breadcrumb_url)
+                        matched = next(
+                            (
+                                known_url for known_url in category_by_url
+                                if known_url.rstrip("/") == normalized.rstrip("/")
+                            ),
+                            None,
+                        )
+                        if matched:
+                            discovered_categories.add(matched)
+
+                for category_url in discovered_categories:
                     relations[product_id].add(category_url)
-                    category_product_ids[category_url].add(product_id)
+                    if category_url in category_product_ids:
+                        category_product_ids[category_url].add(product_id)
 
                 save_state(products, relations)
                 context.log.info(
@@ -370,6 +389,21 @@ async def main() -> None:
             if pid in products:
                 relations[pid].add(category_url)
                 category_product_ids[category_url].add(pid)
+                for breadcrumb in products[pid].get("breadcrumbs", []) or []:
+                    breadcrumb_url = breadcrumb.get("url")
+                    if breadcrumb_url:
+                        normalized = urljoin("https://www.technolife.com/", breadcrumb_url)
+                        matched = next(
+                            (
+                                known_url for known_url in category_by_url
+                                if known_url.rstrip("/") == normalized.rstrip("/")
+                            ),
+                            None,
+                        )
+                        if matched:
+                            relations[pid].add(matched)
+                            if matched in category_product_ids:
+                                category_product_ids[matched].add(pid)
                 continue
             if product_url not in product_urls_seen:
                 product_urls_seen.add(product_url)
@@ -444,6 +478,19 @@ async def main() -> None:
         "product_category_relation_count": sum(len(v) for v in relations.values()),
         "reviews_enabled": args.reviews,
         "category_results": category_summary,
+        "data_quality": {
+            "products_with_missing_description": sum(
+                1 for item in products.values() if not item.get("description")
+            ),
+            "products_with_missing_model": sum(
+                1 for item in products.values() if not item.get("model")
+            ),
+            "products_with_missing_brand": sum(
+                1 for item in products.values()
+                if not (item.get("brand") or {}).get("name")
+            ),
+            "price_unit_requires_verification": True,
+        },
         "product_errors": product_errors,
         "failed_categories": failed_categories,
         "notes": [
