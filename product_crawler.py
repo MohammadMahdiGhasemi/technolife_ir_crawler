@@ -105,8 +105,67 @@ def upsert_product(products: dict[str, dict[str, Any]], extracted: dict[str, Any
     return product_id
 
 
+def collect_pagination_debug(soup: Any, current_url: str, category_url: str) -> dict[str, Any]:
+    """Collect pagination-related anchors without changing crawl behavior."""
+    candidates: list[dict[str, Any]] = []
+
+    for anchor in soup.select("a[href]"):
+        href = anchor.get("href", "")
+        classes = anchor.get("class", [])
+        rel = anchor.get("rel", [])
+        link_text = anchor.get_text(" ", strip=True)
+        aria_label = anchor.get("aria-label")
+        absolute_url = urljoin(current_url, href)
+
+        marker_text = " ".join(
+            [
+                str(link_text or ""),
+                str(aria_label or ""),
+                " ".join(str(item) for item in classes),
+                " ".join(str(item) for item in rel),
+                href,
+            ]
+        ).lower()
+        has_page_query = "page" in parse_qs(urlparse(absolute_url).query)
+        looks_like_pagination = any(
+            token in marker_text
+            for token in (
+                "pagination", "paginate", "page-item", "page-link",
+                "next", "بعدی", "صفحه", "»", "›", "→",
+            )
+        )
+        if has_page_query or looks_like_pagination:
+            candidates.append(
+                {
+                    "href": href,
+                    "absolute_url": absolute_url,
+                    "text": link_text,
+                    "rel": list(rel) if isinstance(rel, (list, tuple)) else rel,
+                    "aria_label": aria_label,
+                    "class": list(classes) if isinstance(classes, (list, tuple)) else classes,
+                }
+            )
+
+    detected_next_url = next_category_page_url(soup, current_url, category_url)
+    title_tag = getattr(soup, "title", None)
+    return {
+        "current_url": current_url,
+        "category_url": category_url,
+        "page_title": title_tag.get_text(" ", strip=True) if title_tag else None,
+        "anchor_count": len(soup.select("a[href]")),
+        "pagination_candidate_count": len(candidates),
+        "pagination_candidates": candidates,
+        "next_url_detected_by_current_helper": detected_next_url,
+    }
+
+
 def next_category_page_url(soup: Any, current_url: str, category_url: str) -> str | None:
-    """Find or construct only the immediate next page for this exact category."""
+    """Find the explicit immediate next page for this exact category.
+
+    If the URL has no page query, use the active numeric pagination button
+    rendered in the HTML. Never infer a next URL when the page state is
+    ambiguous or when the explicit next-page anchor is absent.
+    """
     current = urlparse(current_url)
     category = urlparse(category_url)
     allowed_hosts = {BASE_HOST, "technolife.com"}
@@ -114,30 +173,58 @@ def next_category_page_url(soup: Any, current_url: str, category_url: str) -> st
         return None
     if current.path.rstrip("/").lower() != category.path.rstrip("/").lower():
         return None
+
     current_query = parse_qs(current.query)
-    try:
-        page = int((current_query.get("page") or ["1"])[0])
-    except (TypeError, ValueError):
-        return None
-    expected = page + 1
+    page_values = current_query.get("page")
+
+    if page_values:
+        try:
+            current_page = int(page_values[0])
+        except (TypeError, ValueError):
+            return None
+    else:
+        # Technolife may return a category URL without ?page=N while its
+        # rendered pagination marks a later page as active. Read that state
+        # from the disabled, highlighted numeric pagination button.
+        active_pages: set[int] = set()
+        for button in soup.select("button[disabled]"):
+            button_classes = button.get("class", [])
+            is_active = any(
+                "bg-primary-shade" in class_name
+                or "border-primary-shade" in class_name
+                for class_name in button_classes
+            )
+            if not is_active:
+                continue
+            label = button.get_text(" ", strip=True)
+            if label.isdigit():
+                active_pages.add(int(label))
+
+        if len(active_pages) != 1:
+            return None
+        current_page = active_pages.pop()
+
+    expected_page = current_page + 1
+
     for anchor in soup.select("a[href]"):
         absolute = urljoin(current_url, anchor.get("href", ""))
         candidate = urlparse(absolute)
-        if candidate.netloc.lower() not in {BASE_HOST, "technolife.com"}:
+        if candidate.netloc.lower() not in allowed_hosts:
             continue
         if candidate.path.rstrip("/").lower() != category.path.rstrip("/").lower():
             continue
-        candidate_page = parse_qs(candidate.query).get("page", [None])[0]
-        if candidate_page is None:
+
+        candidate_pages = parse_qs(candidate.query).get("page", [])
+        if len(candidate_pages) != 1:
             continue
         try:
-            if int(candidate_page) == expected:
-                return absolute
-        except ValueError:
+            candidate_page = int(candidate_pages[0])
+        except (TypeError, ValueError):
             continue
 
-    # Never guess page=N. Continue only when the page exposes an explicit
-    # link to the immediate next page of this exact category.
+        if candidate_page == expected_page:
+            return absolute
+
     return None
 
 
@@ -320,6 +407,11 @@ async def main() -> None:
         type=int,
         help="سقف محصول از هر صفحهٔ دسته؛ برای آزمون صفحه‌بندی کنترل‌شده.",
     )
+    parser.add_argument(
+        "--debug-pagination",
+        action="store_true",
+        help="ذخیره HTML واقعی Crawlee و جزئیات لینک‌های صفحه‌بندی.",
+    )
     args = parser.parse_args()
 
     if args.limit < 1:
@@ -356,6 +448,9 @@ async def main() -> None:
     relations_file = output_dir / "product_categories.json"
     report_file = output_dir / "crawl_report.json"
     failed_file = output_dir / "failed_categories.json"
+    debug_html_file = output_dir / "tools_category_crawlee.html"
+    debug_json_file = output_dir / "pagination_debug.json"
+    debug_html_saved = False
     products = load_existing_products(products_file)
     relations = load_existing_relations(relations_file)
 
@@ -404,6 +499,7 @@ async def main() -> None:
 
     @crawler.router.default_handler
     async def handle_page(context: BeautifulSoupCrawlingContext) -> None:
+        nonlocal debug_html_saved
         current_url = context.request.url
         current_product_id = product_id_from_url(current_url)
 
@@ -482,6 +578,34 @@ async def main() -> None:
             return
 
         category_url = category_url or category["url"]
+
+        if args.debug_pagination and not debug_html_saved:
+            debug_html_file.write_text(str(context.soup), encoding="utf-8")
+            response = getattr(context, "response", None)
+            response_status = (
+                getattr(response, "status_code", None)
+                or getattr(response, "status", None)
+            )
+            response_url = (
+                getattr(response, "url", None)
+                or getattr(context.request, "url", None)
+            )
+            debug_record = collect_pagination_debug(
+                context.soup, current_url, category_url
+            )
+            debug_record.update(
+                {
+                    "response_status": response_status,
+                    "response_url": str(response_url) if response_url is not None else None,
+                    "html_file": str(debug_html_file),
+                }
+            )
+            write_json(debug_json_file, debug_record)
+            debug_html_saved = True
+            context.log.info(
+                f"فایل‌های Debug ذخیره شدند: {debug_html_file.name} و {debug_json_file.name}"
+            )
+
         if current_url in category_pages_seen:
             return
         category_pages_seen.add(current_url)
@@ -546,6 +670,16 @@ async def main() -> None:
         )
 
     await crawler.run([item["url"] for item in selected])
+
+    if args.debug_pagination and not debug_json_file.exists():
+        write_json(
+            debug_json_file,
+            {
+                "debug_status": "category_handler_not_reached",
+                "scheduled_category_pages": list(scheduled_category_pages),
+                "note": "Crawlee did not reach the category handler; no category HTML was available.",
+            },
+        )
 
     # Report category pages that were scheduled but never reached the handler.
     for page_url, category_url in scheduled_category_pages.items():
@@ -638,6 +772,10 @@ async def main() -> None:
     print(f"Products file: {products_file}")
     print(f"Relations file: {relations_file}")
     print(f"Report file: {report_file}")
+    if args.debug_pagination:
+        print(f"Pagination debug file: {debug_json_file}")
+        if debug_html_file.exists():
+            print(f"Crawlee HTML file: {debug_html_file}")
 
 
 if __name__ == "__main__":
