@@ -20,6 +20,35 @@ from technolife_crawler import (
 
 
 class ProductCrawlerHelperTests(unittest.TestCase):
+    def test_review_report_separates_embedded_samples_from_full_api(self) -> None:
+        from product_crawler import build_review_report
+
+        products = {
+            "1": {"rating": {"sample_reviews_extracted": 3}, "reviews": [{}, {}, {}]},
+            "2": {"rating": {"sample_reviews_extracted": 0}, "reviews": []},
+        }
+        report = build_review_report(
+            products, api_requested=False, api_attempted=0,
+            api_succeeded=0, api_failed=0,
+        )
+        self.assertEqual(report["sample_reviews"]["products_with_samples"], 1)
+        self.assertEqual(report["sample_reviews"]["sample_review_count"], 3)
+        self.assertTrue(report["sample_reviews"]["extracted_independently_of_reviews_flag"])
+        self.assertFalse(report["full_reviews_api"]["requested"])
+        self.assertEqual(report["full_reviews_api"]["products_attempted_this_run"], 0)
+
+    def test_review_report_records_api_attempts(self) -> None:
+        from product_crawler import build_review_report
+
+        report = build_review_report(
+            {}, api_requested=True, api_attempted=4,
+            api_succeeded=3, api_failed=1,
+        )
+        self.assertTrue(report["full_reviews_api"]["requested"])
+        self.assertEqual(report["full_reviews_api"]["products_attempted_this_run"], 4)
+        self.assertEqual(report["full_reviews_api"]["products_succeeded_this_run"], 3)
+        self.assertEqual(report["full_reviews_api"]["products_failed_this_run"], 1)
+
     def test_category_key_ignores_trailing_slash_and_query(self) -> None:
         self.assertEqual(
             normalized_category_key("https://technolife.com/category/tools/?sort=price"),

@@ -322,6 +322,63 @@ def load_existing_relations(path: Path = RELATIONS_FILE) -> dict[str, set[str]]:
     return result
 
 
+
+def build_review_report(
+    products: dict[str, dict[str, Any]],
+    api_requested: bool,
+    api_attempted: int,
+    api_succeeded: int,
+    api_failed: int,
+) -> dict[str, Any]:
+    """Separate embedded sample reviews from full GraphQL API extraction."""
+    sample_product_count = 0
+    sample_review_count = 0
+    for product in products.values():
+        rating = product.get("rating") or {}
+        count = rating.get("sample_reviews_extracted") or 0
+        if isinstance(count, int) and count > 0:
+            sample_product_count += 1
+            sample_review_count += count
+
+    return {
+        "sample_reviews": {
+            "source": "Next.js sample_comments or Schema.org JSON-LD",
+            "products_with_samples": sample_product_count,
+            "sample_review_count": sample_review_count,
+            "extracted_independently_of_reviews_flag": True,
+        },
+        "full_reviews_api": {
+            "requested": api_requested,
+            "endpoint_method": "Technolife GraphQL get_product_comments",
+            "products_attempted_this_run": api_attempted,
+            "products_succeeded_this_run": api_succeeded,
+            "products_failed_this_run": api_failed,
+        },
+    }
+
+
+async def enrich_reviews_if_requested(
+    product: dict[str, Any],
+    log: Any,
+    args_reviews: bool,
+    review_api_stats: dict[str, int],
+) -> None:
+    """Fetch full reviews only when requested; keep sample reviews otherwise."""
+    if not args_reviews:
+        return
+
+    existing_state = product.get("review_extraction") or {}
+    if existing_state.get("is_complete") is True:
+        return
+
+    review_api_stats["attempted"] += 1
+    await enrich_product_with_all_reviews(product, log)
+    if (product.get("review_extraction") or {}).get("status") == "success":
+        review_api_stats["succeeded"] += 1
+    else:
+        review_api_stats["failed"] += 1
+
+
 def save_state(
     products: dict[str, dict[str, Any]],
     relations: dict[str, set[str]],
@@ -475,6 +532,7 @@ async def main() -> None:
     category_page_counts: dict[str, int] = defaultdict(int)
     category_processed_counts: dict[str, int] = defaultdict(int)
     product_errors: list[dict[str, str]] = []
+    review_api_stats = {"attempted": 0, "succeeded": 0, "failed": 0}
 
     # Associate existing product/category relationships with the current run.
     for pid, urls in relations.items():
@@ -505,6 +563,10 @@ async def main() -> None:
 
         if current_product_id:
             if current_product_id in products:
+                existing_product = products[current_product_id]
+                await enrich_reviews_if_requested(
+                    existing_product, context.log, args.reviews, review_api_stats
+                )
                 for category_url in product_category_map.get(current_product_id, set()):
                     relations[current_product_id].add(category_url)
                     if category_url in category_product_ids:
@@ -526,8 +588,9 @@ async def main() -> None:
                 if not product.get("title"):
                     raise ValueError("عنوان محصول از صفحه استخراج نشد.")
 
-                if args.reviews:
-                    await enrich_product_with_all_reviews(product, context.log)
+                await enrich_reviews_if_requested(
+                    product, context.log, args.reviews, review_api_stats
+                )
 
                 product_id = upsert_product(products, product)
 
@@ -720,7 +783,16 @@ async def main() -> None:
         "target_products_per_category": args.limit,
         "unique_products_total": len(products),
         "product_category_relation_count": sum(len(v) for v in relations.values()),
+        # Backward-compatible alias: this flag controls full GraphQL review
+        # retrieval, not the embedded sample reviews parsed from page HTML.
         "reviews_enabled": args.reviews,
+        "review_extraction": build_review_report(
+            products,
+            api_requested=args.reviews,
+            api_attempted=review_api_stats["attempted"],
+            api_succeeded=review_api_stats["succeeded"],
+            api_failed=review_api_stats["failed"],
+        ),
         "category_results": category_summary,
         "data_quality": {
             "products_with_missing_description": sum(
