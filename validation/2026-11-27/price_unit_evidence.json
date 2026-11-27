@@ -1,0 +1,64 @@
+{
+  "checked_at_utc": "2026-11-27",
+  "assessment": "unknown_conflicting_sources",
+  "observations": [
+    {
+      "product_id": "435247",
+      "url": "https://www.technolife.com/product-435247/",
+      "next_js_raw": {
+        "regular": 3700000,
+        "discounted": 3150000
+      },
+      "json_ld": {
+        "priceCurrency": "IRR",
+        "highPrice": 3780000,
+        "lowPrice": 3150000,
+        "offerCount": 1
+      },
+      "static_html": {
+        "toman_text_mentions": 0,
+        "price_meta_fields": {}
+      },
+      "rendered_page_price_text": "3,700,000 3,150,000 ?????"
+    },
+    {
+      "product_id": "612204",
+      "url": "https://www.technolife.com/product-612204/",
+      "next_js_raw": {
+        "regular": 1199000,
+        "discounted": 199000
+      },
+      "json_ld": {
+        "priceCurrency": "IRR",
+        "highPrice": 214920,
+        "lowPrice": 199000,
+        "offerCount": 1
+      },
+      "static_html": {
+        "toman_text_mentions": 0,
+        "price_meta_fields": {}
+      },
+      "rendered_page_price_text": "1,199,000 199,000 ?????"
+    },
+    {
+      "product_id": "149347",
+      "url": "https://www.technolife.com/product-149347/",
+      "next_js_raw": {
+        "regular": 44800000,
+        "discounted": 43200000
+      },
+      "json_ld": {
+        "priceCurrency": "IRR",
+        "highPrice": 50652000,
+        "lowPrice": 43200000,
+        "offerCount": 3
+      },
+      "static_html": {
+        "toman_text_mentions": 0,
+        "price_meta_fields": {}
+      },
+      "rendered_page_price_text": "44,800,000 43,200,000 ?????"
+    }
+  ],
+  "conclusion": "Rendered pages label the shown prices as Toman, while JSON-LD calls the same-scale values IRR. Static HTML has no Toman label or price meta tags. The extraction output therefore leaves currency/unit unset and retains source_currency_code=IRR; the raw unit remains unresolved."
+}

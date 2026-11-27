@@ -1,0 +1,31 @@
+{
+  "source_files": [
+    "products/products.json",
+    "products/product_categories.json",
+    "products/crawl_report.json"
+  ],
+  "product_count_field": 5,
+  "product_records": 5,
+  "unique_product_ids": 5,
+  "duplicate_product_ids": [],
+  "relation_count_field": 5,
+  "relation_rows": 5,
+  "unique_product_category_pairs": 5,
+  "duplicate_relations": 0,
+  "orphan_relation_product_ids": [],
+  "products_without_any_relation": [],
+  "category_url_counts": {
+    "https://www.technolife.com/category/tools": 5
+  },
+  "product_ids": [
+    "593645",
+    "58399",
+    "169073",
+    "447507",
+    "41957"
+  ],
+  "products_with_missing_model": 4,
+  "products_with_missing_description": 4,
+  "products_with_brand": 5,
+  "preservation": "Existing products output was not an output target of this validation; live runs used isolated output folders. The upsert regression test verifies a blank refresh does not erase an existing description."
+}

@@ -1,0 +1,45 @@
+{
+  "category_url": "https://www.technolife.com/category/mobile",
+  "category_pages_requested": [
+    "https://www.technolife.com/category/mobile",
+    "https://www.technolife.com/category/mobile?page=2"
+  ],
+  "all_listing_requests_same_category": true,
+  "listing_pages_visited": 2,
+  "page1_unique_product_links": 30,
+  "page2_unique_product_links": 31,
+  "page2_new_ids_vs_page1": 30,
+  "product_detail_requests": 20,
+  "product_detail_ids": [
+    "435247",
+    "612204",
+    "149347",
+    "167567",
+    "167564",
+    "149351",
+    "588755",
+    "115770",
+    "400671",
+    "124974",
+    "23761",
+    "570403",
+    "99319",
+    "99217",
+    "292906",
+    "569542",
+    "569546",
+    "2165",
+    "574536",
+    "564315"
+  ],
+  "unique_product_detail_ids": 20,
+  "product_detail_requests_by_crawl_depth": {
+    "1": 10,
+    "2": 10
+  },
+  "requests_total": 22,
+  "requests_failed": 0,
+  "no_adjacent_category_listing_fetched": true,
+  "max_products_extracted": 20,
+  "method": "Live listing-page crawl with --limit 20 and --max-products-per-page 10; Crawlee queue was isolated under the temporary validation working directory."
+}

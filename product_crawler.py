@@ -24,11 +24,12 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urlencode, urljoin, urlparse
 
 from crawlee.crawlers import BeautifulSoupCrawler, BeautifulSoupCrawlingContext
 
@@ -60,12 +61,86 @@ def read_json(path: Path) -> Any:
 
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(
-        json.dumps(value, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    temporary.replace(path)
+    temporary = path.with_suffix(path.suffix + f".{os.getpid()}.tmp")
+    try:
+        temporary.write_text(
+            json.dumps(value, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def normalized_category_key(url: str) -> str | None:
+    absolute = urljoin("https://www.technolife.com/", url)
+    parsed = urlparse(absolute)
+    if parsed.netloc.lower() not in {BASE_HOST, "technolife.com"}:
+        return None
+    if not parsed.path.rstrip("/").lower().startswith("/category/"):
+        return None
+    return f"https://www.technolife.com{parsed.path.rstrip('/').lower()}"
+
+
+def merge_product_data(existing: dict[str, Any], extracted: dict[str, Any]) -> dict[str, Any]:
+    """Refresh a record without replacing useful stored values with blanks."""
+    merged = dict(existing)
+    for key, value in extracted.items():
+        previous = merged.get(key)
+        if isinstance(previous, dict) and isinstance(value, dict):
+            merged[key] = merge_product_data(previous, value)
+        elif value not in (None, "", [], {}):
+            merged[key] = value
+        elif key not in merged:
+            merged[key] = value
+    return merged
+
+
+def upsert_product(products: dict[str, dict[str, Any]], extracted: dict[str, Any]) -> str:
+    product_id = str(extracted.get("product_id") or "")
+    if not product_id:
+        raise ValueError("Product record has no product_id")
+    previous = products.get(product_id)
+    products[product_id] = merge_product_data(previous, extracted) if previous else extracted
+    return product_id
+
+
+def next_category_page_url(soup: Any, current_url: str, category_url: str) -> str | None:
+    """Find or construct only the immediate next page for this exact category."""
+    current = urlparse(current_url)
+    category = urlparse(category_url)
+    allowed_hosts = {BASE_HOST, "technolife.com"}
+    if current.netloc.lower() not in allowed_hosts or category.netloc.lower() not in allowed_hosts:
+        return None
+    if current.path.rstrip("/").lower() != category.path.rstrip("/").lower():
+        return None
+    current_query = parse_qs(current.query)
+    try:
+        page = int((current_query.get("page") or ["1"])[0])
+    except (TypeError, ValueError):
+        return None
+    expected = page + 1
+    for anchor in soup.select("a[href]"):
+        absolute = urljoin(current_url, anchor.get("href", ""))
+        candidate = urlparse(absolute)
+        if candidate.netloc.lower() not in {BASE_HOST, "technolife.com"}:
+            continue
+        if candidate.path.rstrip("/").lower() != category.path.rstrip("/").lower():
+            continue
+        candidate_page = parse_qs(candidate.query).get("page", [None])[0]
+        if candidate_page is None:
+            continue
+        try:
+            if int(candidate_page) == expected:
+                return absolute
+        except ValueError:
+            continue
+
+    # Technolife sometimes omits the immediate page number from its visible
+    # pagination links. Keep the route pinned to this category and advance by
+    # exactly one page instead of following a distant page or sibling category.
+    current_query["page"] = [str(expected)]
+    return category._replace(query=urlencode(current_query, doseq=True), fragment="").geturl()
 
 
 def unwrap_records(payload: Any) -> list[dict[str, Any]]:
@@ -127,10 +202,10 @@ def product_id_from_url(url: str) -> str | None:
     return match.group(1) if match else None
 
 
-def load_existing_products() -> dict[str, dict[str, Any]]:
-    if not PRODUCTS_FILE.exists():
+def load_existing_products(path: Path = PRODUCTS_FILE) -> dict[str, dict[str, Any]]:
+    if not path.exists():
         return {}
-    payload = read_json(PRODUCTS_FILE)
+    payload = read_json(path)
     if isinstance(payload, dict):
         items = payload.get("products", [])
     else:
@@ -144,12 +219,12 @@ def load_existing_products() -> dict[str, dict[str, Any]]:
     }
 
 
-def load_existing_relations() -> dict[str, set[str]]:
+def load_existing_relations(path: Path = RELATIONS_FILE) -> dict[str, set[str]]:
     result: dict[str, set[str]] = defaultdict(set)
-    if not RELATIONS_FILE.exists():
+    if not path.exists():
         return result
 
-    payload = read_json(RELATIONS_FILE)
+    payload = read_json(path)
     rows = payload.get("relations", []) if isinstance(payload, dict) else payload
     if isinstance(rows, list):
         for row in rows:
@@ -165,10 +240,11 @@ def load_existing_relations() -> dict[str, set[str]]:
 def save_state(
     products: dict[str, dict[str, Any]],
     relations: dict[str, set[str]],
+    output_dir: Path = OUTPUT_DIR,
 ) -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
     write_json(
-        PRODUCTS_FILE,
+        output_dir / "products.json",
         {
             "source": "Technolife",
             "product_count": len(products),
@@ -182,7 +258,7 @@ def save_state(
         for category_url in sorted(urls)
     ]
     write_json(
-        RELATIONS_FILE,
+        output_dir / "product_categories.json",
         {
             "relation_count": len(relation_rows),
             "relations": relation_rows,
@@ -202,18 +278,10 @@ def add_breadcrumb_relations(
         breadcrumb_url = breadcrumb.get("url") if isinstance(breadcrumb, dict) else None
         if not breadcrumb_url:
             continue
-        normalized = urljoin("https://www.technolife.com/", breadcrumb_url)
-        normalized_path = urlparse(normalized)._replace(query="", fragment="").geturl().rstrip("/")
-        matched_url = next(
-            (
-                known_url
-                for known_url in category_by_url
-                if urlparse(known_url)._replace(query="", fragment="").geturl().rstrip("/")
-                == normalized_path
-            ),
-            None,
-        )
-        if matched_url:
+        key = normalized_category_key(breadcrumb_url)
+        category = category_by_url.get(key) if key else None
+        if category:
+            matched_url = category["url"]
             relations[product_id].add(matched_url)
             if matched_url in category_product_ids:
                 category_product_ids[matched_url].add(product_id)
@@ -243,10 +311,23 @@ async def main() -> None:
         action="store_true",
         help="دریافت نظرات کامل از API؛ درخواست جداگانه برای هر محصول.",
     )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=OUTPUT_DIR,
+        help="پوشهٔ خروجی؛ برای اجرای آزمایشی می‌توان از مسیر موقت استفاده کرد.",
+    )
+    parser.add_argument(
+        "--max-products-per-page",
+        type=int,
+        help="سقف محصول از هر صفحهٔ دسته؛ برای آزمون صفحه‌بندی کنترل‌شده.",
+    )
     args = parser.parse_args()
 
     if args.limit < 1:
         raise ValueError("--limit باید حداقل ۱ باشد.")
+    if args.max_products_per_page is not None and args.max_products_per_page < 1:
+        raise ValueError("--max-products-per-page باید حداقل ۱ باشد.")
 
     categories = load_categories(CATEGORY_FILE)
 
@@ -270,12 +351,22 @@ async def main() -> None:
         selected = categories[:1]
         print("حالت آزمایشی فعال است: فقط اولین دسته فایل ورودی انتخاب شد.")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir = args.output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    products = load_existing_products()
-    relations = load_existing_relations()
+    products_file = output_dir / "products.json"
+    relations_file = output_dir / "product_categories.json"
+    report_file = output_dir / "crawl_report.json"
+    failed_file = output_dir / "failed_categories.json"
+    products = load_existing_products(products_file)
+    relations = load_existing_relations(relations_file)
 
     category_by_url = {item["url"]: item for item in categories}
+    category_by_key = {
+        key: category
+        for category in categories
+        if (key := normalized_category_key(category["url"]))
+    }
     selected_category_urls = {item["url"] for item in selected}
     category_product_ids: dict[str, set[str]] = {
         item["url"]: set() for item in selected
@@ -324,11 +415,11 @@ async def main() -> None:
                 add_breadcrumb_relations(
                     current_product_id,
                     products[current_product_id],
-                    category_by_url,
+                    category_by_key,
                     relations,
                     category_product_ids,
                 )
-                save_state(products, relations)
+                save_state(products, relations, output_dir)
                 return
 
             try:
@@ -341,7 +432,7 @@ async def main() -> None:
                 if args.reviews:
                     await enrich_product_with_all_reviews(product, context.log)
 
-                products[product_id] = product
+                product_id = upsert_product(products, product)
 
                 # Preserve discovery category and all known breadcrumb categories.
                 for category_url in product_category_map.get(product_id, set()):
@@ -351,12 +442,12 @@ async def main() -> None:
                 add_breadcrumb_relations(
                     product_id,
                     product,
-                    category_by_url,
+                    category_by_key,
                     relations,
                     category_product_ids,
                 )
 
-                save_state(products, relations)
+                save_state(products, relations, output_dir)
                 context.log.info(
                     f"محصول ذخیره شد: {product_id} | {product.get('title')}"
                 )
@@ -409,7 +500,8 @@ async def main() -> None:
             product_links.setdefault(pid, clean_url)
 
         remaining = args.limit - len(category_product_ids[category_url])
-        selected_product_ids = list(product_links)[: max(0, remaining)]
+        page_limit = args.max_products_per_page or remaining
+        selected_product_ids = list(product_links)[: max(0, min(remaining, page_limit))]
 
         requests_to_enqueue: list[str] = []
         for pid in selected_product_ids:
@@ -421,7 +513,7 @@ async def main() -> None:
                 add_breadcrumb_relations(
                     pid,
                     products[pid],
-                    category_by_url,
+                    category_by_key,
                     relations,
                     category_product_ids,
                 )
@@ -433,38 +525,13 @@ async def main() -> None:
         if requests_to_enqueue:
             await context.enqueue_links(requests=requests_to_enqueue)
 
-        # Follow pagination links only while this category still needs products.
+        # Follow only the immediate next page for this category. The live site
+        # uses ?page=N; enqueueing every visible page number skips or fans out.
         if remaining > len(selected_product_ids):
-            pagination_urls: list[str] = []
-            for anchor in context.soup.select("a[href]"):
-                href = anchor.get("href", "")
-                absolute = urljoin(current_url, href)
-                parsed = urlparse(absolute)
-                if parsed.netloc not in {BASE_HOST, "technolife.com"}:
-                    continue
-                if "/category/" not in parsed.path:
-                    continue
-                if absolute.rstrip("/") == category_url.rstrip("/"):
-                    continue
-                # Keep only likely pagination links; avoid following sibling categories.
-                text = (anchor.get_text(" ", strip=True) or "").strip().lower()
-                rel = " ".join(anchor.get("rel", [])).lower()
-                aria = (anchor.get("aria-label") or "").lower()
-                if (
-                    "page=" in parsed.query
-                    or "pagination" in " ".join(anchor.get("class", [] )).lower()
-                    or "next" in rel
-                    or "بعدی" in text
-                    or "بعد" in aria
-                    or "بعدی" in aria
-                ):
-                    pagination_urls.append(absolute)
-
-            if pagination_urls:
-                unique_pagination_urls = list(dict.fromkeys(pagination_urls))
-                for pagination_url in unique_pagination_urls:
-                    pagination_url_to_category[pagination_url] = category_url
-                await context.enqueue_links(requests=unique_pagination_urls)
+            next_url = next_category_page_url(context.soup, current_url, category_url)
+            if next_url and next_url not in category_pages_seen:
+                pagination_url_to_category[next_url] = category_url
+                await context.enqueue_links(requests=[next_url])
 
         context.log.info(
             f"دسته: {category.get('name')} | "
@@ -475,7 +542,7 @@ async def main() -> None:
     await crawler.run([item["url"] for item in selected])
 
     # Persist final relationships and execution report.
-    save_state(products, relations)
+    save_state(products, relations, output_dir)
 
     category_summary = []
     for category in selected:
@@ -510,7 +577,22 @@ async def main() -> None:
                 1 for item in products.values()
                 if not (item.get("brand") or {}).get("name")
             ),
-            "price_unit_requires_verification": True,
+            "products_with_unverified_currency": sum(
+                1 for item in products.values()
+                if any(value is not None for value in (
+                    (item.get("price") or {}).get("regular"),
+                    (item.get("price") or {}).get("discounted"),
+                ))
+                and (item.get("price") or {}).get("unit_status") != "verified_source_display_unit"
+            ),
+            "price_unit_requires_verification": any(
+                any(value is not None for value in (
+                    (item.get("price") or {}).get("regular"),
+                    (item.get("price") or {}).get("discounted"),
+                ))
+                and (item.get("price") or {}).get("unit_status") != "verified_source_display_unit"
+                for item in products.values()
+            ),
         },
         "product_errors": product_errors,
         "failed_categories": failed_categories,
@@ -523,17 +605,17 @@ async def main() -> None:
         ],
     }
 
-    write_json(REPORT_FILE, report)
-    write_json(FAILED_FILE, failed_categories)
+    write_json(report_file, report)
+    write_json(failed_file, failed_categories)
 
     print("Product crawl completed.")
     print(f"Categories selected: {len(selected)}")
     print(f"Unique products stored: {len(products)}")
     print(f"Product-category relations: {sum(len(v) for v in relations.values())}")
     print(f"Product extraction errors: {len(product_errors)}")
-    print(f"Products file: {PRODUCTS_FILE}")
-    print(f"Relations file: {RELATIONS_FILE}")
-    print(f"Report file: {REPORT_FILE}")
+    print(f"Products file: {products_file}")
+    print(f"Relations file: {relations_file}")
+    print(f"Report file: {report_file}")
 
 
 if __name__ == "__main__":

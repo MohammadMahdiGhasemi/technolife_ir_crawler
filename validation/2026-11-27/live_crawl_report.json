@@ -1,0 +1,33 @@
+{
+  "selected_category_count": 1,
+  "target_products_per_category": 20,
+  "unique_products_total": 20,
+  "product_category_relation_count": 50,
+  "reviews_enabled": false,
+  "category_results": [
+    {
+      "category_name": "گوشی موبایل و تجهیزات",
+      "category_url": "https://www.technolife.com/category/mobile",
+      "unique_products_associated": 20,
+      "target_limit": 20,
+      "target_reached": true,
+      "category_pages_processed": 2
+    }
+  ],
+  "data_quality": {
+    "products_with_missing_description": 9,
+    "products_with_missing_model": 0,
+    "products_with_missing_brand": 0,
+    "products_with_unverified_currency": 20,
+    "price_unit_requires_verification": true
+  },
+  "product_errors": [],
+  "failed_categories": [],
+  "notes": [
+    "Product links are discovered from category-page HTML anchors.",
+    "Known category ancestors and descendants from product breadcrumbs are stored as many-to-many relations.",
+    "Pagination is followed only when a likely next-page link is identifiable; validate on a category with more than one page.",
+    "A category count may be below target if the page exposes fewer product links or the site's pagination markup differs.",
+    "Run the default command first; validate product links and output before using --all-categories --limit 100."
+  ]
+}

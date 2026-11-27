@@ -1,0 +1,36 @@
+{
+  "status": "completed_with_two_findings_fixed",
+  "scope": "One live multi-page category, no more than 20 unique product detail pages; no crawl of the 1,806-category catalog.",
+  "tests": {
+    "unit_tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "compile_check": "passed"
+  },
+  "findings": [
+    {
+      "cause": "Live category HTML omits page=2 despite a working page=2 route; link-only pagination stopped after page 1.",
+      "fix": "Construct exactly page=N+1 on the same category when the immediate link is absent; added regression test."
+    },
+    {
+      "cause": "JSON-LD marks source amounts IRR while rendered product pages append Toman to the same numeric Next.js values.",
+      "fix": "Do not assign JSON-LD currency to raw extracted values; preserve source_currency_code and mark unit unverified; added regression test."
+    }
+  ],
+  "live_run": {
+    "category": "https://www.technolife.com/category/mobile",
+    "limit": 20,
+    "per_page_cap": 10,
+    "listing_pages": 2,
+    "unique_products": 20,
+    "product_detail_errors": 0,
+    "adjacent_category_requests": 0
+  },
+  "recommended_conventional_commit": "fix(crawler): follow category pagination and leave conflicting price units unknown",
+  "commit_created": false,
+  "remaining_limits": [
+    "Static HTML alone has no rendered price-unit label.",
+    "JSON-LD and visible page disagree on currency; raw amount unit is intentionally unknown.",
+    "Live pagination validation covered page 1 to page 2 only."
+  ]
+}

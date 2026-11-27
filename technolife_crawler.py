@@ -77,10 +77,24 @@ query get_product_comments ($code: String, $filter: CommentFilter!) {
 
 
 def clean_html_text(value: Any) -> str | None:
-    """Remove HTML tags from a review reply while preserving its text."""
+    """Remove markup while retaining paragraph boundaries."""
     if not value:
         return None
-    return BeautifulSoup(str(value), "html.parser").get_text(" ", strip=True)
+    text = BeautifulSoup(str(value), "html.parser").get_text("\n", strip=True)
+    lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(line for line in lines if line)).strip() or None
+
+
+def is_product_description(value: str | None) -> bool:
+    """Reject SEO instructions and review snippets mislabeled as descriptions."""
+    if not value or len(value.strip()) < 80:
+        return False
+    text = re.sub(r"\s+", " ", value).strip()
+    if "لینک بالا بزنید" in text:
+        return False
+    if "برای مشاهده" in text and "روی لینک" in text:
+        return False
+    return True
 
 
 async def fetch_all_product_reviews(product_code: str) -> dict[str, Any]:
@@ -374,26 +388,38 @@ def infer_model_from_title(title: str | None) -> str | None:
     """Fallback model extraction when the site's structured model field is empty."""
     if not title:
         return None
-    for pattern in (
-        r"مدل\s+([A-Za-z0-9][A-Za-z0-9._/-]*)",
-        r"کد\s+([A-Za-z0-9][A-Za-z0-9._/-]*)",
-    ):
-        match = re.search(pattern, title, flags=re.IGNORECASE)
-        if match:
-            return match.group(1).strip(" .،,؛")
-    matches = re.findall(
-        r"\b(?=[A-Za-z0-9._/-]*[A-Za-z])(?=[A-Za-z0-9._/-]*\d)[A-Za-z0-9][A-Za-z0-9._/-]*\b",
+    code = r"([A-Za-z0-9]+(?:[-./][A-Za-z0-9]+)*)"
+    marker = re.search(
+        rf"(?:مدل|کد|model|Ù…Ø¯Ù„|Ú©Ø¯)\s*[:：-]?\s*{code}",
         title,
+        re.IGNORECASE,
     )
-    return matches[-1] if matches else None
+    if marker and re.search(r"\d", marker.group(1)):
+        return marker.group(1)
+
+    # Without an explicit marker, accept only letter+digit SKUs and avoid
+    # numbers immediately labelled as voltage, power, dimensions or size.
+    for match in re.finditer(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9./-]*[A-Za-z])(?=[A-Za-z0-9./-]*\d)[A-Za-z0-9]+(?:[-./][A-Za-z0-9]+)*(?![A-Za-z0-9])", title):
+        prefix = title[max(0, match.start() - 24):match.start()].lower()
+        token = match.group(0)
+        if re.search(r"(?:ولت|ولتی|وات|اینچ|سانتی\s*متر|میلی\s*متر)\s*$", prefix):
+            continue
+        if re.fullmatch(r"\d+(?:v|w|mm|cm|inch)", token, re.IGNORECASE):
+            continue
+        return token
+    return None
 
 
 def clean_meta_text(value: str | None) -> str | None:
     """Normalize whitespace and trim separator artifacts without inventing text."""
     if not value:
         return None
-    value = value.replace(";", " ")
-    value = re.sub(r"\s+", " ", value).strip(" ،؛|-/")
+    value = re.sub(r"\s*;\s*", "؛ ", value)
+    value = re.sub(r"\s*\|\s*", " ", value)
+    value = re.sub(r"(?:؛\s*){2,}", "؛ ", value)
+    value = re.sub(r"\s+([،؛.!؟])", r"\1", value)
+    value = re.sub(r"([،؛.!؟])(?=\S)", r"\1 ", value)
+    value = re.sub(r"\s+", " ", value).strip(" ؛،|-/")
     return value or None
 
 
@@ -512,21 +538,19 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
     description_candidates = [
         product_info.get("description"),
         product_info.get("product_description"),
-        product_info.get("review_content"),
         product_ld.get("description"),
     ]
     description = None
     for candidate in description_candidates:
         if isinstance(candidate, str):
             candidate = clean_html_text(candidate)
-            if len(candidate) >= 80:
+            if is_product_description(candidate):
                 description = candidate
                 break
 
     if not description:
         description_selectors = (
             "[itemprop='description']",
-            "[class*='review_content']",
             "[class*='product-description']",
             "[class*='productDescription']",
             "[id*='description']",
@@ -535,9 +559,8 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
         )
         for selector in description_selectors:
             for description_tag in soup.select(selector):
-                candidate = description_tag.get_text("\\n", strip=True)
-                candidate = re.sub(r"\\n{3,}", "\\n\\n", candidate).strip()
-                if len(candidate) >= 80:
+                candidate = clean_html_text(description_tag.decode_contents()) or ""
+                if is_product_description(candidate):
                     description = candidate
                     break
             if description:
@@ -636,8 +659,13 @@ def extract_product(soup: Any, page_url: str) -> dict[str, Any]:
         "price": {
             "regular": regular_price,
             "discounted": discounted_price,
-            "currency": ld_offers.get("priceCurrency"),
-            "unit_status": "unverified_site_display_unit",
+            # JSON-LD declares IRR, but live product pages render these same
+            # numeric values with the Toman label. Preserve the source claim
+            # separately and do not assign it to raw values without resolution.
+            "currency": None,
+            "currency_code": None,
+            "source_currency_code": ld_offers.get("priceCurrency"),
+            "unit_status": "unverified_source_metadata" if regular_price is not None or discounted_price is not None else "unverified",
             "discount_percent": primary_color.get("discount"),
         },
         "rating": {

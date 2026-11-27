@@ -14,11 +14,18 @@
       "category_pages_processed": 1
     }
   ],
+  "data_quality": {
+    "products_with_missing_description": 4,
+    "products_with_missing_model": 4,
+    "products_with_missing_brand": 0,
+    "price_unit_requires_verification": true
+  },
   "product_errors": [],
   "failed_categories": [],
   "notes": [
-    "This first version discovers product links from category-page HTML anchors.",
-    "Pagination is followed only when a likely next-page link is identifiable.",
+    "Product links are discovered from category-page HTML anchors.",
+    "Known category ancestors and descendants from product breadcrumbs are stored as many-to-many relations.",
+    "Pagination is followed only when a likely next-page link is identifiable; validate on a category with more than one page.",
     "A category count may be below target if the page exposes fewer product links or the site's pagination markup differs.",
     "Run the default command first; validate product links and output before using --all-categories --limit 100."
   ]
