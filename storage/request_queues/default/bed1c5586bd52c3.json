@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/networking/server-equipment/nas-server-accessory",
+  "url": "https://www.technolife.com/category/networking/server-equipment/nas-server-accessory",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/networking/server-equipment/nas-server-accessory",
+  "handled_at": "2026-11-27 13:43:58.979440+00:00"
+}

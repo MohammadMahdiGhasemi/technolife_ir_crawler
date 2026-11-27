@@ -7,11 +7,12 @@
   "user_data": {
     "__crawlee": {
       "enqueueStrategy": "same-hostname",
+      "state": 4,
       "crawlDepth": 3
     }
   },
   "retry_count": 0,
   "no_retry": false,
-  "loaded_url": null,
-  "handled_at": null
+  "loaded_url": "https://www.technolife.com/category/health-beauty/personal-care/sexual-health",
+  "handled_at": "2026-11-27 13:43:26.503998+00:00"
 }

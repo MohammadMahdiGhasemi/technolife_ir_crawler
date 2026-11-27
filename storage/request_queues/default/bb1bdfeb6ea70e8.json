@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/home-app/home-kitchen/house/cabinets-shelves/wall-shelves",
+  "url": "https://www.technolife.com/category/home-app/home-kitchen/house/cabinets-shelves/wall-shelves",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 5
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/home-app/home-kitchen/house/cabinets-shelves/wall-shelves",
+  "handled_at": "2026-11-27 13:45:55.134032+00:00"
+}

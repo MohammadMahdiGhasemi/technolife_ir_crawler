@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/tools/hand-tools/wrench/open-end-ring-spanner",
+  "url": "https://www.technolife.com/category/tools/hand-tools/wrench/open-end-ring-spanner",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 4
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/tools/hand-tools/wrench/open-end-ring-spanner",
+  "handled_at": "2026-11-27 13:45:02.467468+00:00"
+}

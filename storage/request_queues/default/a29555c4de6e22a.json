@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/health-beauty/personal-care/skin-care/makeup-remover/cleansing-milk",
+  "url": "https://www.technolife.com/category/health-beauty/personal-care/skin-care/makeup-remover/cleansing-milk",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 5
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/health-beauty/personal-care/skin-care/makeup-remover/cleansing-milk",
+  "handled_at": "2026-11-27 13:45:40.351170+00:00"
+}

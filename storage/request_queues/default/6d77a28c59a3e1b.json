@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/tools/lifting-moving-equipment/rigging-blocks",
+  "url": "https://www.technolife.com/category/tools/lifting-moving-equipment/rigging-blocks",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/tools/lifting-moving-equipment/rigging-blocks",
+  "handled_at": "2026-11-27 13:43:56.242544+00:00"
+}

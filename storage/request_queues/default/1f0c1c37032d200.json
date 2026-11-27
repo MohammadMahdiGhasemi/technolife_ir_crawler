@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/health-beauty/mother-and-child/baby-hygiene-care/baby-toilet-trainer",
+  "url": "https://www.technolife.com/category/health-beauty/mother-and-child/baby-hygiene-care/baby-toilet-trainer",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 4
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/health-beauty/mother-and-child/baby-hygiene-care/baby-toilet-trainer",
+  "handled_at": "2026-11-27 13:44:48.679687+00:00"
+}

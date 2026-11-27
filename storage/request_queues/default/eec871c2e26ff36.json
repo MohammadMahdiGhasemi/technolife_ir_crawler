@@ -8,11 +8,11 @@
     "__crawlee": {
       "enqueueStrategy": "same-hostname",
       "state": 4,
-      "crawlDepth": 2
+      "crawlDepth": 4
     }
   },
   "retry_count": 0,
   "no_retry": false,
   "loaded_url": "https://www.technolife.com/category/health-beauty/health/health-measurement/blood-pressure-monitors",
-  "handled_at": "2026-11-27 13:28:51.654052+00:00"
+  "handled_at": "2026-11-27 13:44:20.348079+00:00"
 }

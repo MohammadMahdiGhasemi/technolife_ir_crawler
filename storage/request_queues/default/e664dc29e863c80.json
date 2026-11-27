@@ -7,11 +7,12 @@
   "user_data": {
     "__crawlee": {
       "enqueueStrategy": "same-hostname",
-      "crawlDepth": 2
+      "state": 4,
+      "crawlDepth": 4
     }
   },
   "retry_count": 0,
   "no_retry": false,
-  "loaded_url": null,
-  "handled_at": null
+  "loaded_url": "https://www.technolife.com/category/home-app/home-kitchen/kitchenware/organizers-storage",
+  "handled_at": "2026-11-27 13:45:25.903561+00:00"
 }

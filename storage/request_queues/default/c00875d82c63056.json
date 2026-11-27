@@ -8,11 +8,11 @@
     "__crawlee": {
       "enqueueStrategy": "same-hostname",
       "state": 4,
-      "crawlDepth": 1
+      "crawlDepth": 3
     }
   },
   "retry_count": 0,
   "no_retry": false,
   "loaded_url": "https://www.technolife.com/category/gold-silver-jewel/sekke-tala/sekke-parsian",
-  "handled_at": "2026-11-27 13:27:39.224691+00:00"
+  "handled_at": "2026-11-27 13:44:12.669571+00:00"
 }

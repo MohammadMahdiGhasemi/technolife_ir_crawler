@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/networking/network-equipment/network-card",
+  "url": "https://www.technolife.com/category/networking/network-equipment/network-card",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/networking/network-equipment/network-card",
+  "handled_at": "2026-11-27 13:44:11.190446+00:00"
+}

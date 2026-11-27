@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/tools/hand-tools/file-sandpaper",
+  "url": "https://www.technolife.com/category/tools/hand-tools/file-sandpaper",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/tools/hand-tools/file-sandpaper",
+  "handled_at": "2026-11-27 13:43:39.128354+00:00"
+}

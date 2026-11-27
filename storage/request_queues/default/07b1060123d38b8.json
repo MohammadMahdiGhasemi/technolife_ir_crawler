@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/audio-devices/earphones/type-for-calls",
+  "url": "https://www.technolife.com/category/audio-devices/earphones/type-for-calls",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/audio-devices/earphones/type-for-calls",
+  "handled_at": "2026-11-27 13:43:32.059453+00:00"
+}

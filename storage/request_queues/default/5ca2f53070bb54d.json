@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/networking/network-equipment/network-connector/keystone",
+  "url": "https://www.technolife.com/category/networking/network-equipment/network-connector/keystone",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 4
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/networking/network-equipment/network-connector/keystone",
+  "handled_at": "2026-11-27 13:45:32.403798+00:00"
+}

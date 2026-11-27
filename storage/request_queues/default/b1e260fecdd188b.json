@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/home-app/home-kitchen/kitchenware/tableware/dishes/souffle-dish",
+  "url": "https://www.technolife.com/category/home-app/home-kitchen/kitchenware/tableware/dishes/souffle-dish",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 6
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/home-app/home-kitchen/kitchenware/tableware/dishes/souffle-dish",
+  "handled_at": "2026-11-27 13:46:12.057437+00:00"
+}

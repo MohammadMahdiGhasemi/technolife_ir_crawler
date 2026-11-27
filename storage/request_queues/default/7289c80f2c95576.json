@@ -8,11 +8,11 @@
     "__crawlee": {
       "enqueueStrategy": "same-hostname",
       "state": 4,
-      "crawlDepth": 2
+      "crawlDepth": 3
     }
   },
   "retry_count": 0,
   "no_retry": false,
   "loaded_url": "https://www.technolife.com/category/networking/modem/3g-4g-5g-modem",
-  "handled_at": "2026-11-27 13:28:51.651860+00:00"
+  "handled_at": "2026-11-27 13:43:58.695260+00:00"
 }

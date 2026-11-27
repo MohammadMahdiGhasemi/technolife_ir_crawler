@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel/gold-bangle",
+  "url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel/gold-bangle",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/gold-silver-jewel/gold-jewel/gold-bangle",
+  "handled_at": "2026-11-27 13:44:15.346340+00:00"
+}

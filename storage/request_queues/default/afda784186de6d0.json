@@ -8,11 +8,11 @@
     "__crawlee": {
       "enqueueStrategy": "same-hostname",
       "state": 4,
-      "crawlDepth": 1
+      "crawlDepth": 2
     }
   },
   "retry_count": 0,
   "no_retry": false,
   "loaded_url": "https://www.technolife.com/category/networking/modem",
-  "handled_at": "2026-11-27 13:27:39.966928+00:00"
+  "handled_at": "2026-11-27 13:43:08.338490+00:00"
 }

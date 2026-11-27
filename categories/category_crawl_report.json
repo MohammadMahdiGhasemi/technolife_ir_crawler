@@ -1,0 +1,21 @@
+{
+  "pages_processed": 1102,
+  "categories_discovered": 1101,
+  "filter_links_excluded": 21942,
+  "non_direct_child_links_excluded": 17481,
+  "depth_distribution": {
+    "1": 7,
+    "2": 59,
+    "3": 339,
+    "4": 436,
+    "5": 155,
+    "6": 88,
+    "7": 17
+  },
+  "notes": [
+    "This is a conservative discovery pass, not proof of a complete site taxonomy.",
+    "Review categories with unusual names or missing parent links.",
+    "The type- URL segment is not excluded globally because it may represent a real category.",
+    "If the crawl reaches max_requests, increase MAX_REQUESTS only after reviewing this report."
+  ]
+}

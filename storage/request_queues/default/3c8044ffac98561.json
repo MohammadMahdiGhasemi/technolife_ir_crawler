@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/category/health-beauty/mother-and-child/baby-feeding/baby-bottles-accessories",
+  "url": "https://www.technolife.com/category/health-beauty/mother-and-child/baby-feeding/baby-bottles-accessories",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 4
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/category/health-beauty/mother-and-child/baby-feeding/baby-bottles-accessories",
+  "handled_at": "2026-11-27 13:44:49.703468+00:00"
+}
