@@ -136,11 +136,9 @@ def next_category_page_url(soup: Any, current_url: str, category_url: str) -> st
         except ValueError:
             continue
 
-    # Technolife sometimes omits the immediate page number from its visible
-    # pagination links. Keep the route pinned to this category and advance by
-    # exactly one page instead of following a distant page or sibling category.
-    current_query["page"] = [str(expected)]
-    return category._replace(query=urlencode(current_query, doseq=True), fragment="").geturl()
+    # Never guess page=N. Continue only when the page exposes an explicit
+    # link to the immediate next page of this exact category.
+    return None
 
 
 def unwrap_records(payload: Any) -> list[dict[str, Any]]:
@@ -373,6 +371,9 @@ async def main() -> None:
     }
     failed_categories: list[dict[str, str]] = []
     category_pages_seen: set[str] = set()
+    scheduled_category_pages: dict[str, str] = {
+        item["url"]: item["url"] for item in selected
+    }
     pagination_url_to_category: dict[str, str] = {}
     product_urls_seen: set[str] = set()
     product_category_map: dict[str, set[str]] = defaultdict(set)
@@ -529,8 +530,13 @@ async def main() -> None:
         # uses ?page=N; enqueueing every visible page number skips or fans out.
         if remaining > len(selected_product_ids):
             next_url = next_category_page_url(context.soup, current_url, category_url)
-            if next_url and next_url not in category_pages_seen:
+            if (
+                next_url
+                and next_url not in category_pages_seen
+                and next_url not in scheduled_category_pages
+            ):
                 pagination_url_to_category[next_url] = category_url
+                scheduled_category_pages[next_url] = category_url
                 await context.enqueue_links(requests=[next_url])
 
         context.log.info(
@@ -540,6 +546,22 @@ async def main() -> None:
         )
 
     await crawler.run([item["url"] for item in selected])
+
+    # Report category pages that were scheduled but never reached the handler.
+    for page_url, category_url in scheduled_category_pages.items():
+        if page_url not in category_pages_seen:
+            category = category_by_url.get(category_url, {})
+            failed_categories.append(
+                {
+                    "category_name": category.get("name", ""),
+                    "category_url": category_url,
+                    "failed_page_url": page_url,
+                    "reason": (
+                        "scheduled_category_page_not_processed; "
+                        "request may have failed, timed out, or been skipped"
+                    ),
+                }
+            )
 
     # Persist final relationships and execution report.
     save_state(products, relations, output_dir)

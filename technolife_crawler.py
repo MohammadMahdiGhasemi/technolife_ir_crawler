@@ -356,31 +356,46 @@ def timestamp_from_milliseconds(value: Any) -> str | None:
 
 
 def extract_breadcrumbs(soup: Any) -> list[dict[str, Any]]:
+    """Find BreadcrumbList objects in JSON-LD, including nested @graph nodes."""
     breadcrumbs: list[dict[str, Any]] = []
+    seen: set[tuple[str | None, str | None]] = set()
+
+    def walk(value: Any) -> None:
+        if isinstance(value, list):
+            for item in value:
+                walk(item)
+            return
+        if not isinstance(value, dict):
+            return
+
+        item_type = value.get("@type")
+        types = item_type if isinstance(item_type, list) else [item_type]
+        if "BreadcrumbList" in types:
+            for entry in value.get("itemListElement", []) or []:
+                if not isinstance(entry, dict):
+                    continue
+                item = entry.get("item") or {}
+                if isinstance(item, str):
+                    item = {"@id": item}
+                if not isinstance(item, dict):
+                    continue
+                name = item.get("name") or entry.get("name")
+                url = item.get("@id") or item.get("url") or entry.get("url")
+                pair = (name, url)
+                if pair not in seen:
+                    seen.add(pair)
+                    breadcrumbs.append({"name": name, "url": url})
+
+        for nested in value.values():
+            if isinstance(nested, (dict, list)):
+                walk(nested)
 
     for script_tag in soup.select('script[type="application/ld+json"]'):
         raw = script_tag.string or script_tag.get_text()
         try:
-            value = json.loads(raw)
+            walk(json.loads(raw))
         except (json.JSONDecodeError, TypeError):
             continue
-
-        candidates = value if isinstance(value, list) else [value]
-        for candidate in candidates:
-            if not isinstance(candidate, dict):
-                continue
-            if candidate.get("@type") != "BreadcrumbList":
-                continue
-
-            for entry in candidate.get("itemListElement", []):
-                item = entry.get("item", {})
-                breadcrumbs.append(
-                    {
-                        "name": item.get("name"),
-                        "url": item.get("@id"),
-                    }
-                )
-
     return breadcrumbs
 
 
