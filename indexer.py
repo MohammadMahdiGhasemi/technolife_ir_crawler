@@ -1,7 +1,7 @@
 
 import json
 import re
-
+import math
 from pathlib import Path
 from collections import defaultdict
 
@@ -102,6 +102,47 @@ def save_vocabulary(vocabulary, document_frequency):
 
             file.write(f"{word}\t{df}\n")
 
+def calculate_idf(vocabulary, document_frequency, total_documents):
+    """
+    Calculate Inverse Document Frequency for each vocabulary word.
+    """
+
+    idf_values = {}
+
+    for word in vocabulary:
+
+        df = document_frequency[word]
+
+        if df <= 0 or df > total_documents:
+            raise ValueError(
+                f"Invalid DF for word '{word}': {df}"
+            )
+
+        idf = math.log(total_documents / df)
+
+        idf_values[word] = idf
+
+    return idf_values
+
+
+def save_idf(idf_values):
+    """
+    Save IDF values into idf.json.
+    """
+
+    idf_file = INDEX_DIR / "idf.json"
+
+    with idf_file.open("w", encoding="utf-8") as file:
+
+        json.dump(
+            idf_values,
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    return idf_file
+
 
 def main():
 
@@ -138,7 +179,26 @@ def main():
         vocabulary,
         document_frequency
     )
+    print("Calculating IDF...")
 
+    idf_values = calculate_idf(
+        vocabulary,
+        document_frequency,
+        len(documents)
+    )
+
+    idf_file = save_idf(idf_values)
+
+    print(f"IDF file: {idf_file}")
+
+    print("\nSample IDF values:")
+
+    for word in vocabulary[:15]:
+
+        print(
+            f"{word:<25} "
+            f"IDF = {idf_values[word]:.6f}"
+        )
     # Final statistics
     total_documents = len(documents)
     total_words = len(vocabulary)
