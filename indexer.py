@@ -199,6 +199,113 @@ def save_tf(tf_values):
 
     return tf_file
 
+
+def load_json(file_path):
+    """Load JSON data from a file."""
+
+    with file_path.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def load_vocabulary():
+    """Load ordered vocabulary from words.txt."""
+
+    vocabulary = []
+
+    with WORDS_FILE.open("r", encoding="utf-8") as file:
+
+        for line in file:
+            if not line.strip():
+                continue
+
+            word, df = line.rstrip("\n").split("\t")
+
+            vocabulary.append(word)
+
+    return vocabulary
+
+
+def calculate_tfidf(tf_values, idf_values, vocabulary):
+    """
+    Calculate TF-IDF vectors manually.
+
+    Each product receives a dense vector whose positions
+    correspond to the ordered vocabulary.
+    """
+
+    vectors = {}
+
+    for product_id, document_tf in tf_values.items():
+
+        vector = []
+
+        for word in vocabulary:
+
+            tf = document_tf.get(word, 0.0)
+            idf = idf_values[word]
+
+            tfidf = tf * idf
+
+            vector.append(tfidf)
+
+        vectors[product_id] = vector
+
+    return vectors
+
+
+def save_vectors(vocabulary, vectors):
+    """
+    Save TF-IDF vectors and vocabulary mapping.
+    """
+
+    vectors_file = INDEX_DIR / "vectors.json"
+
+    output = {
+        "vocabulary": vocabulary,
+        "vectors": vectors
+    }
+
+    with vectors_file.open("w", encoding="utf-8") as file:
+
+        json.dump(
+            output,
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    return vectors_file
+
+
+def validate_vectors(vocabulary, vectors):
+    """
+    Validate the generated TF-IDF vectors.
+    """
+
+    expected_dimension = len(vocabulary)
+
+    for product_id, vector in vectors.items():
+
+        if len(vector) != expected_dimension:
+            raise ValueError(
+                f"Invalid vector dimension: {product_id}"
+            )
+
+        for value in vector:
+
+            if not isinstance(value, (int, float)):
+                raise ValueError(
+                    f"Invalid TF-IDF value: {product_id}"
+                )
+
+            if not math.isfinite(value) or value < 0:
+                raise ValueError(
+                    f"Invalid TF-IDF weight: {product_id}"
+                )
+
+    return True
+
+
 def main():
 
     print("Loading documents...")
@@ -291,6 +398,38 @@ def main():
             f"{word:<25} DF = "
             f"{document_frequency[word]}"
         )
+
+    print("\nLoading TF and IDF data...")
+
+    tf_values = load_json(INDEX_DIR / "tf.json")
+    idf_values = load_json(INDEX_DIR / "idf.json")
+
+    vocabulary = load_vocabulary()
+
+    if set(idf_values.keys()) != set(vocabulary):
+        raise ValueError("Vocabulary and IDF mismatch.")
+
+    print("Calculating TF-IDF vectors...")
+
+    vectors = calculate_tfidf(
+        tf_values,
+        idf_values,
+        vocabulary
+    )
+
+    validate_vectors(vocabulary, vectors)
+
+    vectors_file = save_vectors(
+        vocabulary,
+        vectors
+    )
+
+    print("\nTF-IDF generation completed.")
+    print("--------------------------------")
+    print(f"Products: {len(vectors)}")
+    print(f"Vocabulary size: {len(vocabulary)}")
+    print(f"Vector dimension: {len(vocabulary)}")
+    print(f"Output: {vectors_file}")
 
 
 if __name__ == "__main__":
