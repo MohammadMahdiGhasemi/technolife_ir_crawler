@@ -70,7 +70,7 @@ def find_similar_products(
 if __name__ == "__main__":
 
     vectors = load_vectors(
-        Path("vectors.json")
+        Path("J:/Technolife_Production_Pilot_100/index/vectors.json")
     )
 
     results = find_similar_products(
