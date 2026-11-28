@@ -4,7 +4,7 @@ import re
 import math
 from pathlib import Path
 from collections import defaultdict
-
+from collections import defaultdict, Counter
 
 # Project paths
 BASE_DIR = Path(
@@ -144,6 +144,61 @@ def save_idf(idf_values):
     return idf_file
 
 
+def calculate_tf(documents):
+    """
+    Calculate normalized Term Frequency for each document.
+    """
+
+    tf_values = {}
+
+    for document in documents:
+
+        product_id = str(document["product_id"])
+
+        text = document.get("normalized_text", "")
+
+        words = tokenize(text)
+
+        total_words = len(words)
+
+        if total_words == 0:
+            raise ValueError(
+                f"Empty document: {product_id}"
+            )
+
+        word_counts = Counter(words)
+
+        document_tf = {}
+
+        for word, count in word_counts.items():
+
+            tf = count / total_words
+
+            document_tf[word] = tf
+
+        tf_values[product_id] = document_tf
+
+    return tf_values
+
+
+def save_tf(tf_values):
+    """
+    Save normalized TF values into tf.json.
+    """
+
+    tf_file = INDEX_DIR / "tf.json"
+
+    with tf_file.open("w", encoding="utf-8") as file:
+
+        json.dump(
+            tf_values,
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    return tf_file
+
 def main():
 
     print("Loading documents...")
@@ -199,6 +254,24 @@ def main():
             f"{word:<25} "
             f"IDF = {idf_values[word]:.6f}"
         )
+    
+    print("\nCalculating TF...")
+
+    tf_values = calculate_tf(documents)
+
+    tf_file = save_tf(tf_values)
+
+    print(f"TF file: {tf_file}")
+
+    print("\nSample TF values:")
+
+    first_product_id = next(iter(tf_values))
+
+    for word, value in list(
+        tf_values[first_product_id].items()
+    )[:15]:
+
+        print(f"{word:<25} TF = {value:.6f}")
     # Final statistics
     total_documents = len(documents)
     total_words = len(vocabulary)
