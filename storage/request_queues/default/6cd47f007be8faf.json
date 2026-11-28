@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-239725/%d8%af%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%af%d9%85%d9%86%d8%af%d9%87-%d9%88-%d9%85%da%a9%d9%86%d8%af%d9%87-%d8%a7%db%8c%d9%88%da%a9-%d9%85%d8%af%d9%84-k-6012",
+  "url": "https://www.technolife.com/product-239725/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D8%AF%D9%85%D9%86%D8%AF%D9%87-%D9%88-%D9%85%DA%A9%D9%86%D8%AF%D9%87-%D8%A7%DB%8C%D9%88%DA%A9-%D9%85%D8%AF%D9%84-k-6012",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-239725/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D8%AF%D9%85%D9%86%D8%AF%D9%87-%D9%88-%D9%85%DA%A9%D9%86%D8%AF%D9%87-%D8%A7%DB%8C%D9%88%DA%A9-%D9%85%D8%AF%D9%84-k-6012",
+  "handled_at": "2026-11-28 06:37:43.423901+00:00"
+}

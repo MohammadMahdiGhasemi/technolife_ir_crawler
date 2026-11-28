@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-276603/%d8%af%d8%b1%db%8c%d9%84-%d9%88%db%8c%d9%88%d8%a7%d8%b1%da%a9%d8%b3-%d9%85%d8%af%d9%84-vr2404-bck-%d9%85%d8%ac%d9%85%d9%88%d8%b9%d9%87-%da%86%d9%87%d8%a7%d8%b1-%d8%b9%d8%af%d8%af%db%8c",
+  "url": "https://www.technolife.com/product-276603/%D8%AF%D8%B1%DB%8C%D9%84-%D9%88%DB%8C%D9%88%D8%A7%D8%B1%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-vr2404-bck-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-%DA%86%D9%87%D8%A7%D8%B1-%D8%B9%D8%AF%D8%AF%DB%8C",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-276603/%D8%AF%D8%B1%DB%8C%D9%84-%D9%88%DB%8C%D9%88%D8%A7%D8%B1%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-vr2404-bck-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-%DA%86%D9%87%D8%A7%D8%B1-%D8%B9%D8%AF%D8%AF%DB%8C",
+  "handled_at": "2026-11-28 06:37:40.319335+00:00"
+}

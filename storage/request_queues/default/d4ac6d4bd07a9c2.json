@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-274441/%d9%85%d9%86%da%af%d9%86%d9%87-%da%a9%d9%88%d8%a8-%d8%b1%d9%88%d9%86%db%8c%da%a9%d8%b3-%da%a9%d8%af-rh-4805",
+  "url": "https://www.technolife.com/product-274441/%D9%85%D9%86%DA%AF%D9%86%D9%87-%DA%A9%D9%88%D8%A8-%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%DA%A9%D8%AF-rh-4805",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-274441/%D9%85%D9%86%DA%AF%D9%86%D9%87-%DA%A9%D9%88%D8%A8-%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%DA%A9%D8%AF-rh-4805",
+  "handled_at": "2026-11-28 06:37:40.447453+00:00"
+}

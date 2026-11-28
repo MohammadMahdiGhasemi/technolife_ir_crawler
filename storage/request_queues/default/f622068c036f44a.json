@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-276781/%d8%b3%db%8c%d9%86%da%a9-%d8%b8%d8%b1%d9%81%d8%b4%d9%88%db%8c%db%8c-%d9%85%d8%aa%d8%a7-%d9%85%d8%af%d9%84-m90",
+  "url": "https://www.technolife.com/product-276781/%D8%B3%DB%8C%D9%86%DA%A9-%D8%B8%D8%B1%D9%81%D8%B4%D9%88%DB%8C%DB%8C-%D9%85%D8%AA%D8%A7-%D9%85%D8%AF%D9%84-m90",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-276781/%D8%B3%DB%8C%D9%86%DA%A9-%D8%B8%D8%B1%D9%81%D8%B4%D9%88%DB%8C%DB%8C-%D9%85%D8%AA%D8%A7-%D9%85%D8%AF%D9%84-m90",
+  "handled_at": "2026-11-28 06:37:40.263833+00:00"
+}

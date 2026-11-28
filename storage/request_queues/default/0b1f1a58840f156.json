@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-314454/%d8%af%db%8c%d8%aa%d8%a7%d9%84%d8%a7%da%af%d8%b1-%d8%af%d9%85%d8%a7-%d9%88-%d8%b1%d8%b7%d9%88%d8%a8%d8%aa-%d8%af%db%8c%d8%ac%db%8c%d8%aa%d8%a7%d9%84-%d8%a8%d9%86%d8%aa%da%a9-%d9%85%d8%af%d9%84-gm1365",
+  "url": "https://www.technolife.com/product-314454/%D8%AF%DB%8C%D8%AA%D8%A7%D9%84%D8%A7%DA%AF%D8%B1-%D8%AF%D9%85%D8%A7-%D9%88-%D8%B1%D8%B7%D9%88%D8%A8%D8%AA-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%D8%A8%D9%86%D8%AA%DA%A9-%D9%85%D8%AF%D9%84-gm1365",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 2
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-314454/%D8%AF%DB%8C%D8%AA%D8%A7%D9%84%D8%A7%DA%AF%D8%B1-%D8%AF%D9%85%D8%A7-%D9%88-%D8%B1%D8%B7%D9%88%D8%A8%D8%AA-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%D8%A8%D9%86%D8%AA%DA%A9-%D9%85%D8%AF%D9%84-gm1365",
+  "handled_at": "2026-11-28 06:37:32.255306+00:00"
+}

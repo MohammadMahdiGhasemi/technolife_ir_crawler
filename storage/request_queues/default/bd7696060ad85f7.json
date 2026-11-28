@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-293810/%da%a9%d8%a7%d8%aa%d8%b1-%d9%85%d9%be%d8%af-%d9%85%d8%af%d9%84-ultimate-%da%a9%d8%af-186410",
+  "url": "https://www.technolife.com/product-293810/%DA%A9%D8%A7%D8%AA%D8%B1-%D9%85%D9%BE%D8%AF-%D9%85%D8%AF%D9%84-ultimate-%DA%A9%D8%AF-186410",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-293810/%DA%A9%D8%A7%D8%AA%D8%B1-%D9%85%D9%BE%D8%AF-%D9%85%D8%AF%D9%84-ultimate-%DA%A9%D8%AF-186410",
+  "handled_at": "2026-11-28 06:37:39.736107+00:00"
+}

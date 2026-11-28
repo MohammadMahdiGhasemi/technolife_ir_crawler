@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-239332/%da%a9%d9%85%d8%a7%d9%86-%d8%a7%d8%b1%d9%87-%d8%b1%d9%88%d9%86%db%8c%da%a9%d8%b3-%d9%85%d8%af%d9%84-rh-3611",
+  "url": "https://www.technolife.com/product-239332/%DA%A9%D9%85%D8%A7%D9%86-%D8%A7%D8%B1%D9%87-%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-rh-3611",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-239332/%DA%A9%D9%85%D8%A7%D9%86-%D8%A7%D8%B1%D9%87-%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-rh-3611",
+  "handled_at": "2026-11-28 06:37:44.170858+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-241449/%d8%af%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%a7%d8%aa%d9%88-%d9%84%d9%88%d9%84%d9%87-%d8%a8%d8%a7%d8%b3-%d9%85%d8%af%d9%84-bs-20-32-heating-plate-%d9%85%d8%ac%d9%85%d9%88%d8%b9%d9%87-8-%d8%b9%d8%af%d8%af%db%8c",
+  "url": "https://www.technolife.com/product-241449/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D8%A7%D8%AA%D9%88-%D9%84%D9%88%D9%84%D9%87-%D8%A8%D8%A7%D8%B3-%D9%85%D8%AF%D9%84-bs-20-32-heating-plate-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-8-%D8%B9%D8%AF%D8%AF%DB%8C",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 1
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-241449/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D8%A7%D8%AA%D9%88-%D9%84%D9%88%D9%84%D9%87-%D8%A8%D8%A7%D8%B3-%D9%85%D8%AF%D9%84-bs-20-32-heating-plate-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-8-%D8%B9%D8%AF%D8%AF%DB%8C",
+  "handled_at": "2026-11-28 06:37:11.716987+00:00"
+}

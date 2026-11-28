@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-122784/%d8%af%d8%b1%db%8c%d9%84-%d8%a8%d8%aa%d9%86-%da%a9%d9%86-%d8%b1%d9%88%d9%86%db%8c%da%a9%d8%b3-%d9%85%d8%af%d9%84-2707",
+  "url": "https://www.technolife.com/product-122784/%D8%AF%D8%B1%DB%8C%D9%84-%D8%A8%D8%AA%D9%86-%DA%A9%D9%86-%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-2707",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 1
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-122784/%D8%AF%D8%B1%DB%8C%D9%84-%D8%A8%D8%AA%D9%86-%DA%A9%D9%86-%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-2707",
+  "handled_at": "2026-11-28 06:37:20.458608+00:00"
+}

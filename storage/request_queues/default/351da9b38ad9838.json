@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-294118/%d8%b6%d8%ae%d8%a7%d9%85%d8%aa-%d8%b3%d9%86%d8%ac-%d8%b1%d9%86%da%af-%da%af%d9%88%d8%a7-%d9%85%d8%af%d9%84-gts8202",
+  "url": "https://www.technolife.com/product-294118/%D8%B6%D8%AE%D8%A7%D9%85%D8%AA-%D8%B3%D9%86%D8%AC-%D8%B1%D9%86%DA%AF-%DA%AF%D9%88%D8%A7-%D9%85%D8%AF%D9%84-gts8202",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 3
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-294118/%D8%B6%D8%AE%D8%A7%D9%85%D8%AA-%D8%B3%D9%86%D8%AC-%D8%B1%D9%86%DA%AF-%DA%AF%D9%88%D8%A7-%D9%85%D8%AF%D9%84-gts8202",
+  "handled_at": "2026-11-28 06:37:38.908361+00:00"
+}

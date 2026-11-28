@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-340900/%d8%af%d8%b1%db%8c%d9%84-%d8%b4%d8%a7%d8%b1%da%98%db%8c-%d9%88%db%8c%d9%88%d8%a7%d8%b1%da%a9%d8%b3-%d9%85%d8%af%d9%84-vr2010-blx",
+  "url": "https://www.technolife.com/product-340900/%D8%AF%D8%B1%DB%8C%D9%84-%D8%B4%D8%A7%D8%B1%DA%98%DB%8C-%D9%88%DB%8C%D9%88%D8%A7%D8%B1%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-vr2010-blx",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 1
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-340900/%D8%AF%D8%B1%DB%8C%D9%84-%D8%B4%D8%A7%D8%B1%DA%98%DB%8C-%D9%88%DB%8C%D9%88%D8%A7%D8%B1%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-vr2010-blx",
+  "handled_at": "2026-11-28 06:37:15.170468+00:00"
+}

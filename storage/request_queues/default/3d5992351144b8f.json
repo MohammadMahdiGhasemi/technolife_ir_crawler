@@ -1,0 +1,18 @@
+{
+  "unique_key": "https://www.technolife.com/product-174817/%da%a9%db%8c%d8%aa-%d8%b1%db%8c%d8%b3%d9%85%d8%a7%d9%86-%d8%a8%d9%86%d8%a7%db%8c%db%8c-%d8%b1%d9%88%d9%86%db%8c%da%a9%d8%b3-%d9%85%d8%af%d9%84-rh-9901",
+  "url": "https://www.technolife.com/product-174817/%DA%A9%DB%8C%D8%AA-%D8%B1%DB%8C%D8%B3%D9%85%D8%A7%D9%86-%D8%A8%D9%86%D8%A7%DB%8C%DB%8C-%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-rh-9901",
+  "method": "GET",
+  "payload": null,
+  "headers": {},
+  "user_data": {
+    "__crawlee": {
+      "enqueueStrategy": "same-hostname",
+      "state": 4,
+      "crawlDepth": 4
+    }
+  },
+  "retry_count": 0,
+  "no_retry": false,
+  "loaded_url": "https://www.technolife.com/product-174817/%DA%A9%DB%8C%D8%AA-%D8%B1%DB%8C%D8%B3%D9%85%D8%A7%D9%86-%D8%A8%D9%86%D8%A7%DB%8C%DB%8C-%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-rh-9901",
+  "handled_at": "2026-11-28 06:37:50.345930+00:00"
+}
